@@ -44,8 +44,10 @@ from typing import Dict, List, Tuple
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(HERE))
 
-import bundle_io  # noqa: E402
+import bundle_io      # noqa: E402
+import convert_audio  # noqa: E402
 
 #: Types worth publishing. The rest (GameObject, Transform, colliders and so
 #: on) describe scene structure rather than content: there is nothing to look
@@ -102,6 +104,20 @@ def render_bundle(job: Tuple[int, str, str, str, List[str], bool]) -> dict:
             continue
 
         extension = os.path.splitext(item.filename)[1].lstrip(".").lower() or "bin"
+        payload = item.data
+
+        # Unity keeps its audio compressed; UnityPy hands it back as WAV, and
+        # 312 of those came to a fifth of the published site. Vorbis is about
+        # a tenth the size and every browser plays it. The desktop version
+        # still gives out the WAV, so nothing lossless is lost - only the
+        # copy that exists to be streamed over the web.
+        if extension == "wav":
+            try:
+                payload = convert_audio.to_ogg(item.data)
+                extension = "ogg"
+            except Exception as exc:
+                result["errors"].append(f"{key} ogg: {str(exc)[:80]}")
+
         asset_dir.mkdir(parents=True, exist_ok=True)
         target = asset_dir / f"{key}.{extension}"
 
@@ -110,9 +126,9 @@ def render_bundle(job: Tuple[int, str, str, str, List[str], bool]) -> dict:
             # across a resumed run.
             result["bytes"] += target.stat().st_size
         else:
-            target.write_bytes(item.data)
+            target.write_bytes(payload)
             result["written"] += 1
-            result["bytes"] += len(item.data)
+            result["bytes"] += len(payload)
 
         entry = {"e": extension, "t": type_name}
 
@@ -154,6 +170,24 @@ def human(num: float) -> str:
     return bundle_io.format_size(num)
 
 
+def write_page(target, beta: str = "") -> None:
+    """Copy the viewer, marking it as a beta if this is one.
+
+    A beta that looks identical to the real site is a beta nobody can report
+    on accurately: "it happens on the site" stops meaning anything. One line
+    of injected script is enough, and it leaves catalog_viewer.html itself
+    untouched, so the same file serves both.
+    """
+    html = (ROOT / "catalog_viewer.html").read_text(encoding="utf-8")
+    if beta:
+        tag = f'<script>window.PM_BETA={json.dumps(beta)};</script>\n</head>'
+        if "</head>" in html:
+            html = html.replace("</head>", tag, 1)
+        else:
+            html = tag + html
+    target.write_text(html, encoding="utf-8")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Prerender every asset for the web viewer.")
@@ -165,6 +199,10 @@ def main() -> int:
                         help="comma separated Unity types, instead of the default set")
     parser.add_argument("--limit", type=int, default=0,
                         help="stop after this many bundles (for a quick trial run)")
+    parser.add_argument("--beta", default="",
+                        help="mark this build as a beta, e.g. --beta v1.3. The "
+                             "page then says so at the top, so a tester can "
+                             "never be in doubt which copy they are looking at.")
     parser.add_argument("--resume", action="store_true",
                         help="keep files that are already rendered")
     args = parser.parse_args()
@@ -229,7 +267,7 @@ def main() -> int:
         json.dump({"format": 1, "thumb": THUMB_SIZE, "types": types,
                    "bundles": previews}, handle, separators=(",", ":"))
 
-    shutil.copy(ROOT / "catalog_viewer.html", out_dir / "index.html")
+    write_page(out_dir / "index.html", args.beta)
     shutil.copy(catalog_path, out_dir / "catalog.json")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
 

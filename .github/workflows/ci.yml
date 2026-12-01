@@ -100,6 +100,6 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install ruff
       - name: Compile every module
-        run: python -m compileall -q bundle_io.py catalog_builder.py catalog_server.py tests
+        run: python -m compileall -q bundle_io.py bundle_maker.py catalog_builder.py catalog_server.py tools tests
       - name: Ruff
         run: ruff check --select E9,F63,F7,F82,F401,F841 .

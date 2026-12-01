@@ -9,6 +9,13 @@ Two of them, because two kinds of person download this:
   ...-complete.zip   the programs and every bundle: 180 MB zipped, about
                      1.1 GB once unzipped. Download, unzip, double-click
                      run.bat. Nothing else needed.
+  ...-cut-content.zip  the assets that were in an older build and are not in
+                     2.41.0 any more, about 47 MB. Its own archive because it
+                     is a different thing from the game as it ships, and
+                     nobody should have to take 180 MB to get it.
+
+The cut archive is also what the online viewer serves, so a copy of it next
+to catalog_viewer.html makes the Cut tab work offline too.
 
 Usage:
     python tools/make_release.py --version v1.1
@@ -113,12 +120,42 @@ def build(out: Path, name: str, with_bundles: bool) -> None:
           f"{human(out.stat().st_size)} zipped")
 
 
+def build_cut(out: Path, name: str, site: Path) -> None:
+    """The cut-content index and its files, as a drop-in beside the viewer.
+
+    Unzipped next to catalog_viewer.html the Cut tab finds cut_content.json
+    on its own, so the desktop copy gets the same tab the website has.
+    """
+    index = site / "cut_content.json"
+    folder = site / "cut"
+    if not index.is_file():
+        print(f"  skipping the cut archive: no {index}")
+        print("  build it first:  python tools/build_cut_index.py <scrape> -o site")
+        return
+
+    raw = count = 0
+    print(f"  building {out.name} ...")
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+        raw += add(zf, index, f"{name}/cut_content.json")
+        count += 1
+        if folder.is_dir():
+            size, n = add_tree(zf, folder, f"{name}/cut")
+            raw += size
+            count += n
+    print(f"  {out.name}: {count:,} files, {human(raw)} in, "
+          f"{human(out.stat().st_size)} zipped")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build release archives.")
     parser.add_argument("--version", default="v1.1")
     parser.add_argument("-o", "--output", default="dist")
     parser.add_argument("--tools-only", action="store_true",
                         help="skip the 180 MB archive")
+    parser.add_argument("--no-cut", action="store_true",
+                        help="skip the cut-content archive")
+    parser.add_argument("--site", default="site",
+                        help="where cut_content.json and cut/ were built")
     args = parser.parse_args()
 
     out_dir = Path(args.output).expanduser().resolve()
@@ -129,6 +166,9 @@ def main() -> int:
     build(out_dir / f"{stem}-tools.zip", stem, with_bundles=False)
     if not args.tools_only:
         build(out_dir / f"{stem}-complete.zip", stem, with_bundles=True)
+    if not args.no_cut:
+        build_cut(out_dir / f"{stem}-cut-content.zip", stem,
+                  Path(args.site).expanduser().resolve())
 
     print("\nUpload these as release assets.")
     return 0
