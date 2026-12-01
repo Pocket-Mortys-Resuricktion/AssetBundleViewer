@@ -142,6 +142,13 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidd
 .apid{font-family:"SF Mono",Consolas,monospace;font-size:10px;color:var(--muted)}
 .type-badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:8px;background:var(--surf3);border:1px solid var(--border);color:var(--muted);white-space:nowrap}
 
+/* Cut content rows. No checkbox column: these are not in a bundle, so there
+   is nothing to select them for. */
+.list-row.cut-row,#thead.cut-head{grid-template-columns:26px 1fr 110px 120px 70px}
+.list-row.cut-noise{opacity:.62}
+.gph{display:flex;align-items:center;justify-content:center;height:100%;font-size:26px;opacity:.5}
+.ptext{white-space:pre-wrap;word-break:break-word;font-family:"SF Mono",Consolas,monospace;font-size:11px;color:var(--text);background:var(--surf2);padding:9px;border-radius:6px;max-height:60vh;overflow:auto}
+
 /* Flat asset rows */
 .list-row.flat-row{grid-template-columns:26px 1fr 30px 120px 140px 60px}
 .flat-bname{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -236,6 +243,51 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidd
 .modal-close:hover{border-color:var(--accent);color:var(--accent)}
 .modal-close:active{transform:translateY(1px)}
 
+/* ── BETA BANNER ──
+   Loud on purpose. A test build that looks like the real site produces bug
+   reports nobody can place. */
+#beta-bar{flex-shrink:0;display:none;align-items:center;gap:9px;padding:5px 14px;
+  background:#4a3410;border-bottom:1px solid var(--yellow);font-size:11px;color:#ffd98a}
+#beta-bar.vis{display:flex}
+#beta-bar b{color:var(--yellow)}
+#beta-bar .x{margin-left:auto;cursor:pointer;opacity:.7}
+#beta-bar .x:hover{opacity:1}
+
+/* ── NEW BUNDLE ──
+   A wider modal than the server one, and scrollable, because the useful part
+   is the report that appears underneath the form as you pick files. */
+#mk-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;align-items:center;justify-content:center;padding:16px}
+#mk-modal.open{display:flex}
+#mk-box{background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:20px;width:640px;max-width:100%;max-height:92vh;overflow:auto}
+#mk-box h2{font-size:15px;margin-bottom:4px;color:var(--accent)}
+#mk-box .lede{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.mk-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.mk-row label{font-size:11px;color:var(--muted);min-width:92px}
+.mk-in{background:var(--surf2);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:6px 8px;font-size:12px;flex:1;min-width:110px}
+.mk-in:focus{outline:none;border-color:var(--accent)}
+.mk-sec{border-top:1px solid var(--border);margin-top:14px;padding-top:12px}
+.mk-sec h3{font-size:12px;color:var(--text);margin-bottom:6px}
+.mk-av{display:grid;grid-template-columns:86px 1fr 1fr 1fr 70px 28px;gap:6px;margin-bottom:4px}
+.mk-extra{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 8px 92px}
+.mk-target{flex:1;display:flex;flex-direction:column;gap:5px;min-width:200px}
+.mk-target label{font-size:11px;color:var(--muted);line-height:1.5;min-width:0;display:flex;gap:6px;align-items:baseline}
+.mk-target b{color:var(--text)}
+.mk-unv{color:var(--yellow)}
+.mk-req{display:grid;grid-template-columns:150px 1fr 86px;gap:4px 10px;font-size:11px;padding:5px 0;border-bottom:1px solid var(--surf2)}
+.mk-req .w{color:var(--text);font-weight:600}
+.mk-req .y{color:var(--muted);line-height:1.5}
+.mk-req .a{text-align:right}
+.mk-auto{color:var(--green)}.mk-manual{color:var(--yellow)}
+.mk-del{background:none;border:1px solid var(--border);border-radius:6px;color:var(--muted);cursor:pointer;font-size:12px}
+.mk-del:hover{border-color:var(--red);color:var(--red)}
+.mk-char{font-size:11px;padding:4px 0;border-bottom:1px solid var(--surf2);display:flex;gap:8px;align-items:baseline}
+.mk-char b{color:var(--text)}
+.mk-ok{color:var(--green)}.mk-bad{color:var(--yellow)}
+#mk-out{font-size:11px;line-height:1.7;margin-top:10px}
+#mk-go{background:var(--accent);border:none;border-radius:6px;color:#08101c;padding:8px 18px;font-size:12px;font-weight:700;cursor:pointer}
+#mk-go:disabled{background:var(--surf2);color:var(--muted);cursor:default}
+@media (max-width:560px){ .mk-av{grid-template-columns:1fr 1fr;} }
+
 /* ── SELECTION ── */
 #selbar{flex-shrink:0;display:none;align-items:center;gap:9px;padding:6px 14px;background:var(--surf2);border-bottom:1px solid var(--accent);font-size:12px}
 #selbar.vis{display:flex}
@@ -310,6 +362,15 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidd
 .gthumb .gicon{font-size:26px;opacity:.5}
 .gname{font-size:10px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
 .gsub{font-size:9px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Back / forward. Sized like the view toggle so the toolbar keeps one rhythm,
+   and greyed rather than hidden when there is nowhere to go — a button that
+   disappears is a button nobody learns the position of. */
+.nav-pair{display:flex;border:1px solid var(--border);border-radius:6px;overflow:hidden;flex-shrink:0}
+.navbtn{background:var(--surf2);border:none;color:var(--text);padding:5px 11px;font-size:13px;line-height:1;cursor:pointer}
+.navbtn:hover:not(:disabled){background:var(--surf3);color:var(--accent)}
+.navbtn:active:not(:disabled){background:var(--accent);color:#08101c}
+.navbtn:disabled{color:var(--border);cursor:default}
+.nav-pair .navbtn+.navbtn{border-left:1px solid var(--border)}
 .view-toggle{display:flex;border:1px solid var(--border);border-radius:6px;overflow:hidden;flex-shrink:0}
 .view-toggle button{background:var(--surf2);border:none;color:var(--text);padding:5px 10px;font-size:11px;font-weight:500;cursor:pointer}
 .view-toggle button:hover{background:var(--surf3);color:var(--accent)}
@@ -438,6 +499,12 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidd
 </head>
 <body>
 
+<div id="beta-bar">
+  <b>Beta</b><span id="beta-what"></span>
+  <span>Please report anything odd — this copy is here to be broken.</span>
+  <span class="x" onclick="this.parentElement.classList.remove('vis')">✕</span>
+</div>
+
 <!-- TOPBAR -->
 <div id="topbar">
   <div id="logo">🧪 PM Catalog</div>
@@ -447,6 +514,10 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidd
   </button>
   <button class="tab" id="tab-a" onclick="switchTab('assets')">
     🔍 All Assets <span class="tab-count" id="tc-a">—</span>
+  </button>
+  <button class="tab" id="tab-c" onclick="switchTab('cut')" style="display:none"
+    title="Assets that were in an older build and are not in 2.41.0 any more">
+    ✂ Cut <span class="tab-count" id="tc-c">—</span>
   </button>
   <div id="topbar-right">
     <div id="srv-pill" class="off" onclick="showModal()">
@@ -514,13 +585,23 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidd
       <input type="file" id="data-input" accept=".json" style="display:none">
     </div>
 
+    <!-- Cut content only -->
+    <div class="fg" id="sb-cut" style="display:none">
+      <div class="ft">Cut content</div>
+      <select class="ctrl" id="cut-ver" onchange="setCutVer(this)"
+        style="width:100%;margin-bottom:5px"><option value="">Any version</option></select>
+      <label class="fo" title="Advertising SDKs and Unity's own built-in files that shipped inside the APK">
+        <input type="checkbox" id="f-noise" onchange="togCutNoise(this)">
+        <span>Show SDK leftovers</span></label>
+    </div>
+
     <!-- Category (both tabs) -->
     <div class="fg" id="sb-cats">
       <div class="ft">Category <span class="ft-clear" onclick="clearCats()">clear</span></div>
       <div id="cat-list"></div>
     </div>
     <!-- Type filter (both tabs) -->
-    <div class="fg">
+    <div class="fg" id="sb-types">
       <div class="ft">Asset Type <span class="ft-clear" onclick="clearTypes()">clear</span></div>
       <div id="type-list"></div>
     </div>
@@ -541,6 +622,12 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidd
 
     <!-- Toolbar -->
     <div id="toolbar">
+      <span class="nav-pair">
+        <button class="navbtn" id="nav-back" onclick="navBack()" disabled
+          aria-label="Back">←</button>
+        <button class="navbtn" id="nav-fwd" onclick="navFwd()" disabled
+          aria-label="Forward">→</button>
+      </span>
       <span id="search-wrap">
         <input type="text" id="search" placeholder="Search…" oninput="deb()">
         <button id="search-x" onclick="clearSearch()" title="Clear the search">✕</button>
@@ -561,6 +648,8 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidd
       </div>
       <button class="tbtn" id="sel-toggle" onclick="toggleSelectMode()" title="Pick several at once (or press s)">☑ Select</button>
       <button class="tbtn" id="btn-zip" onclick="exportBundleZip()" style="display:none" title="Download every asset in this bundle as a zip">⬇ Export all (.zip)</button>
+      <button class="tbtn" id="btn-make" onclick="mkOpen()" style="display:none"
+        title="Build a new bundle from your own art">✚ New bundle</button>
       <button class="tbtn" onclick="exportF()" title="Save the rows you are looking at as JSON">⬇ Save list</button>
       <span id="rc">—</span>
     </div>
@@ -634,6 +723,71 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidd
        rather than this file on disk, and everything works with no extra setup.</p>
     <p class="hint warn" id="srv-modal-note"></p>
     <button class="modal-close" onclick="document.getElementById('srv-modal').classList.remove('open')">Close</button>
+  </div>
+</div>
+
+<!-- NEW BUNDLE -->
+<div id="mk-modal">
+  <div id="mk-box">
+    <h2>✚ New bundle</h2>
+    <p class="lede">Adds art the game has never seen. Name each picture exactly
+      as the game will ask for it — the character's asset id followed by
+      <code>Icon</code>, <code>Front</code>, <code>Back</code>,
+      <code>Down_1</code>…<code>Side_4</code> — and export from AssetStudio's
+      <strong>Texture2D</strong> folder, never <strong>Sprite</strong>, which is
+      cropped to the original art's outline.</p>
+
+    <div class="mk-row">
+      <label for="mk-id">Bundle name</label>
+      <input class="mk-in" id="mk-id" placeholder="MyPack" oninput="mkPaint()">
+    </div>
+    <div class="mk-row">
+      <label for="mk-donor">Built from</label>
+      <select class="mk-in" id="mk-donor"><option value="ep310">ep310</option></select>
+    </div>
+    <div class="mk-row">
+      <label>Install as</label>
+      <div class="mk-target">
+        <label><input type="radio" name="mk-target" value="external" checked
+          onchange="mkScan()"> <b>External</b> — joins the downloaded bundles in
+          the game's cache. Copy the files across and play. This is the route
+          that is known to work.</label>
+        <label><input type="radio" name="mk-target" value="internal"
+          onchange="mkScan()"> <b>Internal</b> — packed into the APK at
+          <code>assets/AssetBundles/Android/</code>. Needs the APK rebuilt, all
+          155 bundles present, and the loader patched. <span class="mk-unv">Not
+          verified.</span></label>
+      </div>
+    </div>
+    <div class="mk-row">
+      <label for="mk-art">Art</label>
+      <input class="mk-in" type="file" id="mk-art" accept="image/png,image/webp"
+             multiple onchange="mkScan()">
+    </div>
+
+    <div class="mk-sec" id="mk-chars-wrap" style="display:none">
+      <h3>What's in it</h3>
+      <div id="mk-chars"></div>
+    </div>
+
+    <div class="mk-sec">
+      <h3>What to add to the game
+        <span style="color:var(--muted);font-weight:400">— without a row here
+        nothing points at the bundle and the game never loads it</span></h3>
+      <div id="mk-avatars"></div>
+      <button class="tbtn" onclick="mkAddAvatar()" style="margin-top:4px">+ Add row</button>
+    </div>
+
+    <div class="mk-sec" id="mk-req-wrap" style="display:none">
+      <h3>What this changes, and why</h3>
+      <div id="mk-req"></div>
+    </div>
+
+    <div class="mk-sec">
+      <button id="mk-go" onclick="mkBuild()" disabled>Build it</button>
+      <button class="modal-close" onclick="mkClose()" style="margin-left:6px">Close</button>
+      <div id="mk-out"></div>
+    </div>
   </div>
 </div>
 
@@ -746,6 +900,9 @@ let outerPage   = 1;      // and the page you were on
 let cursor      = -1;     // keyboard position within `filtered`
 let selMode     = false;  // checkboxes on, for picking several
 let picked      = new Map();  // key -> {bundle, asset|null}; asset null = whole bundle
+let navStack    = [];     // where you have been, oldest first
+let navAt       = -1;     // which entry you are standing on
+let navLock     = false;  // true while restoring, so a restore records nothing
 
 // Bookmarks and notes hang off a key. A bundle is its filename; one asset is
 // "<filename>::<path_id>", the same key the asset index and the selection
@@ -838,6 +995,10 @@ function setSrvOn(on, why) {
     note.textContent = on ? "" : (CFG.served
       ? "" : "This page was opened from disk. Start the server and use the address it prints instead.");
   }
+  // Making a bundle needs the server to read the donor and the defs out of
+  // the game's own files, so the door is only there when it can be opened.
+  const make = document.getElementById("btn-make");
+  if (make) make.style.display = on ? "" : "none";
   if (on && !was && !catalog.length && srvInfo.catalog_len) loadServerCatalog();
   showModeNote();
 }
@@ -891,6 +1052,14 @@ async function loadServerCatalog() {
       }
     } catch(e) {}
   }
+  if (window.PM_BETA) {
+    setText("beta-what", "build " + window.PM_BETA + " — not the published site.");
+    document.getElementById("beta-bar").classList.add("vis");
+    document.title = "BETA · " + document.title;
+  }
+  // Independent of the catalog and of the server: if the scrape was published
+  // beside this page, the tab appears; if not, nothing changes.
+  if (location.protocol !== "file:") await loadCutContent();
   showModeNote();
   if (!webMode) { chkSrv(); setInterval(chkSrv, 8000); }
 })();
@@ -1123,16 +1292,27 @@ function switchTab(t) {
   activeTab = t; inBundle = null;
   document.getElementById("tab-b").className  = "tab" + (t === "bundles" ? " active" : "");
   document.getElementById("tab-a").className  = "tab" + (t === "assets"  ? " active" : "");
+  const tabC = document.getElementById("tab-c");
+  if (tabC && tabC.style.display !== "none") tabC.className = "tab" + (t === "cut" ? " active" : "");
+  const sbCut = document.getElementById("sb-cut");
+  if (sbCut) sbCut.style.display = t === "cut" ? "flex" : "none";
+  // The sidebar type list is counted off the catalog, and a cut asset is in no
+  // bundle, so those counts mean nothing here. The dropdown covers the tab.
+  const sbTypes = document.getElementById("sb-types");
+  if (sbTypes) sbTypes.style.display = t === "cut" ? "none" : "flex";
+  fillTypeSelect(t);
   document.getElementById("sort-sel").style.display = t === "bundles" ? "" : "none";
-  document.getElementById("type-sel").style.display = t === "assets"  ? "" : "none";
+  document.getElementById("type-sel").style.display =
+    (t === "assets" || t === "cut") ? "" : "none";
   document.getElementById("sb-bonly").style.display =
     (t === "bundles" && showIdFilter) ? "flex" : "none";
   document.getElementById("sb-cats").style.display  = t === "bundles" ? "flex" : "none";
   document.getElementById("breadcrumb").classList.remove("vis");
   document.getElementById("search").value = "";
-  document.getElementById("search").placeholder = t === "bundles"
-    ? "Search bundles — name, hash, asset name, path…"
-    : "Search assets — name, type, bundle…";
+  document.getElementById("search").placeholder =
+    t === "bundles" ? "Search bundles — name, hash, asset name, path…" :
+    t === "cut"     ? "Search cut assets — name, type, version, path…" :
+                      "Search assets — name, type, bundle…";
   activeCats.clear(); activeTypes.clear();
   document.querySelectorAll(".cat-chip").forEach(c => c.classList.remove("on"));
   document.querySelectorAll("#type-list input").forEach(c => c.checked = false);
@@ -1142,6 +1322,7 @@ function switchTab(t) {
   document.getElementById("f-nt").checked = false;
   refreshMarkCounts();
   closePreview(); af();
+  navCommit();
 }
 
 // ══════════════════════════════════════════════════════
@@ -1167,6 +1348,7 @@ async function enterBundle(b) {
   document.getElementById("f-nt").checked = false;
   refreshMarkCounts();
   af();
+  navCommit();
   if (serverOn) loadLiveAssets(b);
 }
 
@@ -1200,6 +1382,7 @@ function exitBundle() {
   closePreview();
   page = outerPage || 1;
   af(true);
+  navCommit();
 }
 
 // ══════════════════════════════════════════════════════
@@ -1231,6 +1414,8 @@ function clearTypes() { activeTypes.clear(); document.querySelectorAll("#type-li
 function af(keepPage) {
   if (!keepPage) { page = 1; cursor = -1; }
   paintSearchX();
+  // The cut tab stands on its own file, so it works with no catalog loaded.
+  if (activeTab === "cut") { renderCutTab(); return; }
   if (!catalog.length) return;
   const q  = document.getElementById("search").value.toLowerCase().trim();
   const sk = document.getElementById("sort-sel").value;
@@ -1378,6 +1563,7 @@ function applyStartupPrefs() {
   syncViewButtons();
   if (webMode) switchTab("assets");   // renders the asset tab
   else af(true);                      // renders whatever the tab already is
+  navCommit();                        // wherever you opened on is where Back ends
 }
 
 function showGrid(on) {
@@ -1472,6 +1658,9 @@ function setHead(mode) {
   } else if (mode === "asset") {
     th.className = "asset-head";
     th.innerHTML = `${lead}<span class="th">Asset Name</span>${pick}<span class="th">Type</span>`;
+  } else if (mode === "cut") {
+    th.className = "cut-head";
+    th.innerHTML = `${lead}<span class="th">Name  /  where it lived</span><span class="th">Type</span><span class="th">Versions</span><span class="th ra">Size</span>`;
   } else {
     th.className = "flat-head";
     th.innerHTML = `${lead}<span class="th">Asset Name</span>${pick}<span class="th">Type</span><span class="th">Bundle</span><span class="th ra">Size</span>`;
@@ -1758,6 +1947,7 @@ function openPreview(b, a, doFetch = false) {
   } else {
     prender.innerHTML = `<div class="pmsg"><button class="tbtn" onclick="showModal()" style="margin:0 auto">🔌 Start the local server</button></div>`;
   }
+  navReplace();   // the open asset belongs to the view you are already in
 }
 
 // Type-specific display for non-previewable types
@@ -1879,19 +2069,144 @@ function closePreview() {
   previewB = null; previewA = null;
   // Stop audio
   const au = document.querySelector("#prender audio"); if (au) { au.pause(); au.src = ""; }
+  navReplace();
 }
 
 // ══════════════════════════════════════════════════════
 // JUMP TO BUNDLE
 // ══════════════════════════════════════════════════════
+// Going to a bundle you clicked in the dependency list used to type the hash
+// into the search box and then click whatever row turned up 350ms later. That
+// only worked if the row landed on page one. Open the bundle directly instead.
 function jumpToBundle(hash) {
+  const b = catalog.find(x => x.filename === hash);
+  if (!b) return;
+  navLock = true;                 // the tab switch and the drill-in are one move
   switchTab("bundles");
-  document.getElementById("search").value = hash;
-  deb();
-  setTimeout(() => {
-    const row = document.querySelector(`.bundle-row[data-hash="${hash}"]`);
-    if (row) { row.scrollIntoView({ block: "center" }); row.click(); }
-  }, 350);
+  navLock = false;
+  enterBundle(b);                 // records the entry itself
+}
+
+// ══════════════════════════════════════════════════════
+// BACK / FORWARD
+// ══════════════════════════════════════════════════════
+// This follows a file manager rather than a web browser. Moving between the
+// two tabs and in and out of a bundle is a place you went, so it gets its own
+// entry. What you searched for, the page you stopped on and the asset you had
+// open are not places — they are how that one view looked, so they are written
+// into the entry you are already standing on. Going back therefore returns you
+// to the bundle you came from with its list exactly as you left it, which is
+// the thing that was missing: following a dependency used to mean rebuilding
+// your search, your filters and your page by hand.
+
+function navSnapshot() {
+  const g = id => document.getElementById(id);
+  return {
+    tab: activeTab,
+    bundle: inBundle ? inBundle.filename : null,
+    search: g("search").value,
+    outerSearch, outerPage, page,
+    cats: [...activeCats],
+    types: [...activeTypes],
+    sort: g("sort-sel").value,
+    typeSel: g("type-sel").value,
+    view: viewMode,
+    bm: g("f-bm").checked,
+    nt: g("f-nt").checked,
+    asset: (previewB && previewA) ? previewB.filename + "::" + previewA.path_id : null,
+  };
+}
+
+// Same place, even if it now looks different.
+function navSamePlace(a, b) {
+  return !!a && a.tab === b.tab && a.bundle === b.bundle;
+}
+
+function navCommit() {
+  if (navLock || !catalog.length) return;
+  const s = navSnapshot();
+  if (navSamePlace(navStack[navAt], s)) { navStack[navAt] = s; paintNav(); return; }
+  navStack.length = navAt + 1;   // stepping somewhere new abandons the forward trail
+  navStack.push(s);
+  if (navStack.length > 200) navStack.shift();
+  navAt = navStack.length - 1;
+  paintNav();
+}
+
+// Keep the entry you are standing on up to date. Called from renderPag, which
+// every render path runs through, so searching, filtering, paging and changing
+// the view all land here without each needing to remember to.
+function navReplace() {
+  if (navLock || navAt < 0) return;
+  const s = navSnapshot();
+  // Only ever the look of the entry, never where it is. switchTab and
+  // enterBundle both render before they record, so writing the place in here
+  // would quietly move the entry you are standing on to the one you just
+  // arrived at — and then navCommit would see no change and record nothing,
+  // leaving the history permanently one entry long.
+  if (!navSamePlace(navStack[navAt], s)) return;
+  navStack[navAt] = s;
+}
+
+async function navApply(s) {
+  navLock = true;
+  try {
+    const g = id => document.getElementById(id);
+    if (activeTab !== s.tab) switchTab(s.tab);
+    if ((inBundle ? inBundle.filename : null) !== s.bundle) {
+      const b = s.bundle ? catalog.find(x => x.filename === s.bundle) : null;
+      if (b) await enterBundle(b);
+      else if (inBundle) exitBundle();
+    }
+    activeCats  = new Set(s.cats);
+    activeTypes = new Set(s.types);
+    document.querySelectorAll(".cat-chip").forEach(c =>
+      c.classList.toggle("on", activeCats.has(c.dataset.cat)));
+    document.querySelectorAll("#type-list input").forEach(c =>
+      c.checked = activeTypes.has(c.value));
+    g("sort-sel").value = s.sort;
+    g("type-sel").value = s.typeSel;
+    g("f-bm").checked   = s.bm;
+    g("f-nt").checked   = s.nt;
+    g("search").value   = s.search;
+    outerSearch = s.outerSearch; outerPage = s.outerPage;
+    viewMode = s.view; syncViewButtons();
+    refreshMarkCounts();
+    page = s.page;
+    af(true);
+    closePreview();
+    if (s.asset) {
+      const hit = assetMap.get(s.asset);
+      if (hit) openPreview(hit.bundle, hit.asset, true);
+    }
+  } finally {
+    navLock = false;
+    paintNav();
+  }
+}
+
+function navBack() { if (navAt > 0) navApply(navStack[--navAt]); }
+function navFwd()  { if (navAt < navStack.length - 1) navApply(navStack[++navAt]); }
+
+function navWhere(s) {
+  if (!s) return "";
+  if (s.bundle) {
+    const b = catalog.find(x => x.filename === s.bundle);
+    return b ? (b.derived_name || b.filename.substring(0, 12) + "…") : "a bundle";
+  }
+  return s.tab === "bundles" ? "Bundles" : "All Assets";
+}
+
+function paintNav() {
+  const back = document.getElementById("nav-back");
+  const fwd  = document.getElementById("nav-fwd");
+  if (!back || !fwd) return;
+  const canBack = navAt > 0, canFwd = navAt < navStack.length - 1;
+  back.disabled = !canBack; fwd.disabled = !canFwd;
+  back.title = canBack ? "Back to " + navWhere(navStack[navAt - 1]) + "  (Alt+←)"
+                       : "Nowhere to go back to";
+  fwd.title  = canFwd  ? "Forward to " + navWhere(navStack[navAt + 1]) + "  (Alt+→)"
+                       : "Nowhere to go forward to";
 }
 
 // ══════════════════════════════════════════════════════
@@ -1972,6 +2287,9 @@ function renderPag(total) {
   // the rows have just been rebuilt and the keyboard highlight needs redrawing.
   if (cursor >= 0) setTimeout(paintCursor, 0);
   if (picked.size || selMode) setTimeout(paintSelection, 0);
+  // and the one place that knows the view has just changed, so the history
+  // entry you are standing on can be kept in step with it.
+  navReplace();
 
   const pages = Math.ceil(total / PG);
   const pag   = document.getElementById("pagination"); pag.innerHTML = "";
@@ -2186,10 +2504,502 @@ function renderTray() {
       html += `<div>⬇ <a href="${esc(SRV + f.url)}${TOKEN ? "&token=" + encodeURIComponent(TOKEN) : ""}">${esc(f.name)}</a> · ${esc(f.size_human)}</div>`;
     });
     if (lastBuild.note) html += `<div style="color:var(--yellow);margin-top:4px">${esc(lastBuild.note)}</div>`;
-    html += `<div style="margin-top:4px">Also saved in<br><code style="color:var(--cyan)">${esc(lastBuild.folder)}</code></div></div>`;
+    html += `<div style="margin-top:4px">Also saved in<br><code style="color:var(--cyan)">${esc(lastBuild.folder)}</code></div>`;
+    html += installHTML(lastBuild.install);
+    html += `</div>`;
   }
 
   document.getElementById("tray-body").innerHTML = html;
+}
+
+// A rebuilt bundle under its own name is not something the game reads. The
+// build now also writes the files at the paths it does read, and this is
+// where that gets said — quietly when it is sorted, loudly when the version
+// folder could not be worked out, because that is the case where copying the
+// files across changes nothing and looks like the edit failed.
+function installHTML(inst) {
+  if (!inst) return "";
+  if (inst.error) {
+    return `<div style="color:var(--yellow);margin-top:6px">Could not lay out the
+      game's copy: ${esc(inst.error)}</div>`;
+  }
+  const placed = inst.placed || [];
+  if (!placed.length) return "";
+  const cached = placed.filter(p => p.where === "cache");
+  const unknown = inst.unknown_versions || [];
+
+  let h = `<div style="margin-top:6px;border-top:1px solid var(--border);padding-top:5px">
+    <div style="font-weight:700;color:var(--cyan)">Ready to put back</div>
+    <div style="margin:3px 0"><code style="color:var(--cyan)">${esc(inst.dir)}</code></div>`;
+  placed.forEach(p => {
+    h += `<div style="font-size:10px;color:var(--muted)">${esc(p.bundle_id)} →
+      ${esc(p.path)}${p.version != null ? ` <span style="color:var(--green)">v${p.version}</span>` : ""}</div>`;
+  });
+  if (unknown.length) {
+    h += `<div style="color:var(--yellow);margin-top:4px">
+      ${unknown.length === 1 ? "This bundle is" : "These bundles are"} downloaded, so
+      the game only ever reads ${unknown.length === 1 ? "it" : "them"} out of its cache,
+      and the cache folder is named after a version this build could not know.
+      Read INSTALL.txt — or restart the server with
+      <code>--game-cache</code> pointed at the UnityCache/Shared folder pulled
+      off your device and it is filled in for you.</div>`;
+  } else if (cached.length && inst.cache_seen) {
+    h += `<div style="color:var(--green);margin-top:4px">Version folders match your
+      copy of the game's cache.</div>`;
+  }
+  return h + `</div>`;
+}
+
+// ══════════════════════════════════════════════════════
+// CUT CONTENT
+// ══════════════════════════════════════════════════════
+// Everything from 1.0 to 2.40.2 that is not in 2.41.0 any more, pulled out of
+// a scrape of 102 builds. It is not part of the catalog and never can be:
+// these assets are not in any bundle you can open, because the bundles they
+// were in do not ship. So the tab stands on its own file and works whether or
+// not a catalog is loaded, and whether or not the server is running.
+
+let cutItems = [];
+let cutMeta  = null;
+let cutNoise = false;   // SDK leftovers and Unity built-ins, hidden by default
+let cutVer   = "";
+
+async function loadCutContent() {
+  try {
+    const r = await fetch("cut_content.json", {cache: "no-cache"});
+    if (!r.ok) return;
+    const data = await r.json();
+    cutMeta = data;
+    cutItems = data.items || [];
+    if (!cutItems.length) return;
+    const tab = document.getElementById("tab-c");
+    tab.style.display = "";
+    setText("tc-c", cutItems.filter(i => !i.noise).length.toLocaleString());
+    const sel = document.getElementById("cut-ver");
+    sel.innerHTML = `<option value="">Any version</option>` +
+      (data.versions || []).map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+  } catch (e) { /* no scrape published with this copy; the tab stays hidden */ }
+}
+
+// Cut assets include types no shipping bundle has any more - 844 MonoScripts,
+// for one - so the dropdown is rebuilt per tab rather than shared.
+function fillTypeSelect(tab) {
+  const sel = document.getElementById("type-sel");
+  if (!sel) return;
+  const types = tab === "cut"
+    ? [...new Set(cutItems.map(i => i.type))].sort()
+    : [...new Set(allAssets.map(a => a.type))].sort();
+  sel.innerHTML = '<option value="">All Types</option>' +
+    types.map(t => `<option>${esc(t)}</option>`).join("");
+}
+
+function cutFiltered() {
+  const q = document.getElementById("search").value.toLowerCase().trim();
+  const tk = document.getElementById("type-sel").value;
+  const bmo = document.getElementById("f-bm").checked;
+  const nto = document.getElementById("f-nt").checked;
+  return cutItems.filter(i => {
+    if (!cutNoise && i.noise) return false;
+    if (tk && i.type !== tk) return false;
+    if (cutVer && i.first !== cutVer && i.last !== cutVer) return false;
+    if (bmo && !bookmarks.has(cutKey(i))) return false;
+    if (nto && !notes[cutKey(i)]) return false;
+    if (q) {
+      const h = [i.name, i.type, i.first, i.last, i.source].join(" ").toLowerCase();
+      if (!h.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+// Its own key space. A cut asset is not in a bundle, so it cannot use the
+// bundle::path_id shape, and "cut::" keeps the two from ever colliding.
+function cutKey(item) { return "cut::" + item.first + "::" + item.name + "::" + item.type; }
+
+function renderCutTab() {
+  filtered = cutFiltered();
+  filtered.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+  if (viewMode === "grid") renderCutGrid(filtered); else renderCutList(filtered);
+  const hidden = cutItems.filter(i => i.noise).length;
+  setText("rc", `${filtered.length.toLocaleString()} cut` +
+    (!cutNoise && hidden ? ` · ${hidden} SDK files hidden` : ""));
+}
+
+function cutThumbCell(i) {
+  if (i.thumb) return `<img loading="lazy" src="${esc(i.thumb)}" alt="">`;
+  const icon = TYPE_ICON[i.type] || (i.ext === "json" ? "📝" : "📄");
+  return `<div class="gph">${icon}</div>`;
+}
+
+function renderCutGrid(rows) {
+  showGrid(true);
+  const start = (page - 1) * PG, slice = rows.slice(start, start + PG);
+  document.getElementById("empty-msg").style.display = slice.length ? "none" : "block";
+  const el = document.getElementById("grid");
+  el.innerHTML = slice.map(i => `
+    <div class="gcell" data-cut="${esc(cutKey(i))}">
+      <div class="gorigin">${esc(i.first)}${i.last !== i.first ? "–" + esc(i.last) : ""}</div>
+      <div class="gimg">${cutThumbCell(i)}</div>
+      <div class="gname">${esc(i.name)}</div>
+      <div class="gsub">${esc(i.type)}</div>
+    </div>`).join("");
+  el.querySelectorAll(".gcell").forEach(cell => {
+    const item = cutItems.find(i => cutKey(i) === cell.dataset.cut);
+    cell.onclick = () => openCutPreview(item);
+  });
+  renderPag(rows.length);
+}
+
+function renderCutList(rows) {
+  showGrid(false);
+  setHead("cut");
+  const start = (page - 1) * PG, slice = rows.slice(start, start + PG);
+  document.getElementById("empty-msg").style.display = slice.length ? "none" : "block";
+  const el = document.getElementById("list");
+  el.innerHTML = slice.map(i => `
+    <div class="list-row cut-row${i.noise ? " cut-noise" : ""}" data-cut="${esc(cutKey(i))}">
+      <div class="lc center">${starHTML(cutKey(i))}</div>
+      <div class="lc"><div class="aname">${esc(i.name)}</div>
+        <div class="bhash">${esc(i.source)}</div></div>
+      <div class="lc"><span class="type-badge">${esc(i.type)}</span></div>
+      <div class="lc"><span class="size-txt">${esc(i.first)}${
+        i.last !== i.first ? " – " + esc(i.last) : ""}</span></div>
+      <div class="lc ra"><span class="size-txt">${esc(bytesHuman(i.size))}</span></div>
+    </div>`).join("");
+  el.querySelectorAll(".cut-row").forEach(row => {
+    const item = cutItems.find(i => cutKey(i) === row.dataset.cut);
+    row.onclick = ev => { if (!ev.target.closest(".star")) openCutPreview(item); };
+  });
+  wireStars(el);
+  renderPag(rows.length);
+}
+
+function bytesHuman(n) {
+  const u = ["B", "KB", "MB", "GB"];
+  let i = 0; while (n >= 1024 && i < u.length - 1) { n /= 1024; i++; }
+  return (i ? n.toFixed(1) : n) + " " + u[i];
+}
+
+function openCutPreview(item) {
+  if (!item) return;
+  document.getElementById("preview").classList.add("open");
+  setText("ph-type", item.type);
+  setText("ph-name", item.name);
+  document.getElementById("ph-bundle").textContent =
+    item.first === item.last ? item.first : `${item.first} – ${item.last}`;
+  previewB = null; previewA = null;
+
+  document.getElementById("pmeta").innerHTML = `
+    <div class="mi"><div class="mk">Type</div><div class="mv">${esc(item.type)}</div></div>
+    <div class="mi"><div class="mk">Size</div><div class="mv">${esc(bytesHuman(item.size))}</div></div>
+    <div class="mi"><div class="mk">First seen</div><div class="mv">${esc(item.first)}</div></div>
+    <div class="mi"><div class="mk">Last seen</div><div class="mv">${esc(item.last)}</div></div>
+    <div class="mi"><div class="mk">Builds</div><div class="mv">${item.builds}</div></div>
+    ${item.w ? `<div class="mi"><div class="mk">Pixels</div><div class="mv">${item.w}×${item.h}</div></div>` : ""}
+  `;
+
+  const key = cutKey(item);
+  const on = bookmarks.has(key);
+  document.getElementById("pbody").innerHTML = `
+    <div class="dep-box">
+      <div class="ds-title">Why it is here</div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.6">${esc(item.why)}</div>
+      <div class="ds-title" style="margin-top:8px">Where it lived</div>
+      <div style="font-size:11px;color:var(--cyan);word-break:break-all">${esc(item.source)}</div>
+      ${item.noise ? `<div style="font-size:11px;color:var(--yellow);margin-top:8px">
+        This came from an advertising SDK or Unity itself, not from Pocket Mortys.</div>` : ""}
+    </div>
+    <div style="margin-top:8px">
+      <div class="ds-title ds-asset">★ This asset</div>
+      <button class="bmark-btn ${on ? "on" : ""}" id="bmark-cut" onclick="toggleCutBm('${esc(key)}')">
+        ${on ? "★ Bookmarked" : "☆ Bookmark it"}</button>
+      <textarea class="notes-area" id="note-cut" style="margin-top:5px"
+        placeholder="Notes on this cut asset…">${esc(notes[key] || "")}</textarea>
+      <button class="notes-save" onclick="saveCutNote('${esc(key)}')">Save note</button>
+    </div>`;
+
+  const prender = document.getElementById("prender");
+  if (!item.file) {
+    prender.innerHTML = `<div class="pmsg">This one was indexed but not copied —
+      it is a raw stream with nothing to show. Rebuild the index with
+      <code>--all</code> to include it.</div>`;
+  } else if (item.thumb || ["png", "webp", "jpg"].includes(item.ext)) {
+    prender.innerHTML = `<img src="${esc(item.file)}" style="max-width:100%">
+      <div style="margin-top:8px"><a class="tbtn" href="${esc(item.file)}"
+        download>⬇ Download ${esc(item.ext.toUpperCase())}</a></div>`;
+  } else if (["wav", "ogg", "mp3"].includes(item.ext)) {
+    prender.innerHTML = `<audio controls src="${esc(item.file)}" style="width:100%"></audio>
+      <div style="margin-top:8px"><a class="tbtn" href="${esc(item.file)}" download>⬇ Download</a></div>`;
+  } else {
+    prender.innerHTML = `<div class="pmsg">Loading…</div>`;
+    fetch(item.file).then(r => r.text()).then(text => {
+      prender.innerHTML = `<pre class="ptext">${esc(text.slice(0, 40000))}</pre>
+        <div style="margin-top:8px"><a class="tbtn" href="${esc(item.file)}" download>⬇ Download</a></div>`;
+    }).catch(() => { prender.innerHTML = `<div class="pmsg">Could not read it.</div>`; });
+  }
+  navReplace();
+}
+
+function toggleCutBm(key) {
+  if (bookmarks.has(key)) bookmarks.delete(key); else bookmarks.add(key);
+  saveMarks();
+  const btn = document.getElementById("bmark-cut");
+  const on = bookmarks.has(key);
+  if (btn) { btn.className = "bmark-btn" + (on ? " on" : ""); btn.textContent = on ? "★ Bookmarked" : "☆ Bookmark it"; }
+  refreshMarkCounts(); af(true);
+}
+
+function saveCutNote(key) {
+  const text = document.getElementById("note-cut").value.trim();
+  if (text) notes[key] = text; else delete notes[key];
+  saveMarks(); refreshMarkCounts(); af(true);
+}
+
+function togCutNoise(cb) { cutNoise = cb.checked; af(); }
+function setCutVer(sel) { cutVer = sel.value; af(); }
+
+// ══════════════════════════════════════════════════════
+// NEW BUNDLE
+// ══════════════════════════════════════════════════════
+// Replacing an asset and adding one are different jobs, so this is a separate
+// door rather than another button on the tray. The panel's real work is the
+// report in the middle: a character missing Down_3 still builds, still loads,
+// and then walks wrong, because LoadSprites stops at the first gap. Better to
+// see that here than on a phone.
+
+function mkOpen() {
+  if (!serverOn) { showModal(); return; }
+  document.getElementById("mk-modal").classList.add("open");
+  if (!document.querySelectorAll("#mk-avatars .mk-av").length) mkAddAvatar();
+  mkScan();
+}
+function mkClose() { document.getElementById("mk-modal").classList.remove("open"); }
+
+// An avatar is a costume; a Morty is a creature with stats and a place in
+// the dex. They need different tables, so the row says which it is and grows
+// a second line when the answer is "Morty".
+function mkAddAvatar(prefill) {
+  prefill = prefill || {};
+  const wrap = document.createElement("div");
+  const row = document.createElement("div");
+  row.className = "mk-av";
+  row.innerHTML = `
+    <select class="mk-in mk-kind">
+      <option value="avatar">Avatar</option>
+      <option value="morty">Morty</option>
+    </select>
+    <input class="mk-in mk-def"   placeholder="AvatarZed"    value="${esc(prefill.def_id || "")}">
+    <input class="mk-in mk-asset" placeholder="CharacterZed" value="${esc(prefill.asset_id || "")}">
+    <input class="mk-in mk-name"  placeholder="Zed"          value="${esc(prefill.name || "")}">
+    <input class="mk-in mk-cost"  placeholder="cost"         value="0">
+    <button class="mk-del" title="Remove">✕</button>`;
+  const extra = document.createElement("div");
+  extra.className = "mk-extra";
+  extra.style.display = "none";
+  extra.innerHTML = `
+    <select class="mk-in mk-elem" title="Element">
+      <option>Rock</option><option>Paper</option><option>Scissors</option>
+    </select>
+    <input class="mk-in mk-div"    placeholder="division 1" value="1" title="Division">
+    <input class="mk-in mk-badge"  placeholder="badges 0"   value="0"
+      title="Badges needed before it appears. 0 is always, -1 never.">
+    <input class="mk-in mk-stat"   placeholder="base stat 80" value="80"
+      title="Used for all four base stats">
+    <input class="mk-in mk-attacks" placeholder="AttackPunch:1, AttackKick:5…"
+      style="grid-column:1 / -1" title="Attacks and the level each is learned at">`;
+  wrap.appendChild(row); wrap.appendChild(extra);
+
+  const kind = row.querySelector(".mk-kind");
+  const sync = () => {
+    const morty = kind.value === "morty";
+    extra.style.display = morty ? "grid" : "none";
+    row.querySelector(".mk-def").placeholder = morty ? "MortyZed" : "AvatarZed";
+    row.querySelector(".mk-asset").placeholder = morty ? "MortyZed" : "CharacterZed";
+    row.querySelector(".mk-cost").placeholder = morty ? "dex no." : "cost";
+    row.querySelector(".mk-cost").value = morty ? "" : "0";
+    mkScan();
+  };
+  kind.onchange = sync;
+  if (prefill.kind === "morty") { kind.value = "morty"; sync(); }
+  row.querySelector(".mk-del").onclick = () => { wrap.remove(); mkScan(); };
+  wrap.querySelectorAll("input").forEach(i => i.oninput = mkPaint);
+  document.getElementById("mk-avatars").appendChild(wrap);
+  mkPaint();
+}
+
+function mkTarget() {
+  const picked = document.querySelector("input[name=mk-target]:checked");
+  return picked ? picked.value : "external";
+}
+
+function mkAvatars() {
+  return [...document.querySelectorAll("#mk-avatars .mk-av")].map(r => {
+    const extra = r.parentElement.querySelector(".mk-extra");
+    const get = sel => { const el = extra.querySelector(sel); return el ? el.value.trim() : ""; };
+    const kind = r.querySelector(".mk-kind").value;
+    const base = {
+      kind,
+      def_id: r.querySelector(".mk-def").value.trim(),
+      asset_id: r.querySelector(".mk-asset").value.trim(),
+      name: r.querySelector(".mk-name").value.trim(),
+    };
+    if (kind !== "morty") { base.cost = r.querySelector(".mk-cost").value.trim() || "0"; return base; }
+    const stat = get(".mk-stat") || "80";
+    return Object.assign(base, {
+      number: r.querySelector(".mk-cost").value.trim(),
+      elementtype: get(".mk-elem") || "Rock",
+      division: get(".mk-div") || "1",
+      badgereq: get(".mk-badge") || "0",
+      attacks: get(".mk-attacks"),
+      hpbase: stat, attackbase: stat, defencebase: stat, speedbase: stat,
+    });
+  }).filter(a => a.def_id || a.asset_id || a.name);
+}
+
+// The list of everything that has to change. It is the point of the panel:
+// each of these fails silently on its own, so seeing them written down
+// before the build is the only warning anyone gets.
+function mkRequirements(rows) {
+  const wrap = document.getElementById("mk-req-wrap");
+  if (!rows || !rows.length) { wrap.style.display = "none"; return; }
+  document.getElementById("mk-req").innerHTML = rows.map(r => `
+    <div class="mk-req">
+      <div><span class="w">${esc(r.what)}</span>
+        <div class="y">${esc(r.where)}</div></div>
+      <div class="y">${esc(r.why)}</div>
+      <div class="a ${r.auto === "yes" ? "mk-auto" : "mk-manual"}">${
+        r.auto === "yes" ? "done for you" : esc(r.auto)}</div>
+    </div>`).join("");
+  wrap.style.display = "";
+}
+
+// The suffix rules live in Python, so the names go to the server and the
+// answer comes back. One round trip per file choice, and no second copy of
+// the rules to drift out of step with the first.
+async function mkScan() {
+  const files = [...document.getElementById("mk-art").files];
+  const wrap = document.getElementById("mk-chars-wrap");
+  if (!files.length) { wrap.style.display = "none"; mkPaint(); return; }
+  try {
+    const r = await api("/api/bundle/plan", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ names: files.map(f => f.name), avatars: mkAvatars(),
+                             bundle_id: document.getElementById("mk-id").value.trim(),
+                             target: mkTarget() }),
+    });
+    const data = await r.json();
+    if (!r.ok) { mkSay(data.error || "Could not read those names", "err"); return; }
+    mkDonors(data.donors || []);
+    mkRequirements(data.requires || []);
+    const box = document.getElementById("mk-chars");
+    box.innerHTML = Object.entries(data.characters).map(([id, info]) => `
+      <div class="mk-char">
+        <b>${esc(id)}</b>
+        <span>${info.have.length} sprite${info.have.length === 1 ? "" : "s"}</span>
+        <span class="${info.complete ? "mk-ok" : "mk-bad"}">
+          ${info.complete ? "complete" : "missing " + info.missing.join(", ")}</span>
+      </div>`).join("") +
+      `<div class="mk-char" style="border:0"><span>${data.sprites} file(s) in all</span></div>`;
+    wrap.style.display = "";
+    // Offer the characters found as avatars, so the ids match the art by
+    // construction rather than by typing them twice.
+    const known = new Set(mkAvatars().map(a => a.asset_id));
+    const blank = [...document.querySelectorAll("#mk-avatars .mk-av")]
+      .find(r => !r.querySelector(".mk-asset").value.trim());
+    Object.keys(data.characters).forEach(id => {
+      if (known.has(id)) return;
+      const morty = id.startsWith("Morty");
+      const guess = morty
+        ? { kind: "morty", asset_id: id, def_id: id, name: id.replace(/^Morty/, "") }
+        : { kind: "avatar", asset_id: id, def_id: id.replace(/^Character/, "Avatar"),
+            name: id.replace(/^Character/, "") };
+      if (blank && !blank.querySelector(".mk-asset").value) {
+        blank.querySelector(".mk-kind").value = guess.kind;
+        blank.querySelector(".mk-kind").onchange();
+        blank.querySelector(".mk-asset").value = guess.asset_id;
+        blank.querySelector(".mk-def").value = guess.def_id;
+        blank.querySelector(".mk-name").value = guess.name;
+      } else mkAddAvatar(guess);
+    });
+    mkPaint();
+  } catch(e) { mkSay("Could not reach the server: " + e.message, "err"); }
+}
+
+function mkDonors(rows) {
+  const sel = document.getElementById("mk-donor");
+  if (!rows.length || sel.dataset.filled === String(rows.length)) return;
+  sel.dataset.filled = String(rows.length);
+  sel.innerHTML = rows.map(d =>
+    `<option value="${esc(d.id)}">${esc(d.id)} — ${d.pairs} pairs, ${esc(d.size_human)}</option>`
+  ).join("");
+}
+
+function mkSay(text, cls) {
+  const out = document.getElementById("mk-out");
+  out.className = cls === "err" ? "" : "";
+  out.innerHTML = `<div style="color:${cls === "err" ? "var(--red)" : "var(--muted)"}">${esc(text)}</div>`;
+}
+
+function mkPaint() {
+  const id = document.getElementById("mk-id").value.trim();
+  const files = document.getElementById("mk-art").files.length;
+  const ok = /^[A-Za-z0-9_]+$/.test(id) && files > 0;
+  document.getElementById("mk-go").disabled = !ok;
+}
+
+async function mkBuild() {
+  const id = document.getElementById("mk-id").value.trim();
+  const files = [...document.getElementById("mk-art").files];
+  const go = document.getElementById("mk-go");
+  go.disabled = true;
+  mkSay(`Building ${id} from ${files.length} picture(s)…`);
+
+  const form = new FormData();
+  form.append("bundle_id", id);
+  form.append("donor", document.getElementById("mk-donor").value);
+  form.append("avatars", JSON.stringify(mkAvatars()));
+  form.append("target", mkTarget());
+  files.forEach(f => form.append("art", f));
+
+  try {
+    const r = await api("/api/bundle/make", { method: "POST", body: form });
+    const data = await r.json();
+    if (!r.ok) { mkSay(data.error || "Build failed", "err"); go.disabled = false; return; }
+    document.getElementById("mk-out").innerHTML = mkResult(data);
+    lastBuild = null;        // this is its own thing, not an edit of a bundle
+    renderTray();
+  } catch(e) {
+    mkSay("Could not reach the server: " + e.message, "err");
+  }
+  go.disabled = false;
+}
+
+function mkResult(d) {
+  let h = `<div style="color:var(--green);font-weight:700;margin-top:6px">
+    ✓ Built ${esc(d.bundle_id)} — ${esc(d.size_human)}, ${d.sprites.length} sprites,
+    version ${d.version}</div>`;
+  if (d.companions.length) {
+    h += `<div style="margin-top:4px">Told the game about it:</div>`;
+    d.companions.forEach(c => {
+      h += `<div style="color:var(--muted)">· ${esc(c.bundle)}/${esc(c.asset)} — ${esc(c.summary)}</div>`;
+    });
+  }
+  (d.warnings || []).forEach(w => {
+    h += `<div style="color:var(--yellow);margin-top:3px">⚠ ${esc(w)}</div>`;
+  });
+  h += `<div style="margin-top:6px">Downloads:</div>`;
+  (d.files || []).forEach(f => {
+    h += `<div>⬇ <a href="${esc(SRV + f.url)}${TOKEN ? "&token=" + encodeURIComponent(TOKEN) : ""}">${esc(f.name)}</a> · ${esc(f.size_human)}</div>`;
+  });
+  h += installHTML(d.install);
+  h += `<div style="margin-top:6px;color:var(--muted)">The manifest line is in
+    <code style="color:var(--cyan)">manifest-additions.json</code>. Merge it into
+    the APK's <code>assets/AssetBundles/Android/manifest.json</code> and put the
+    bundle in the <code>preload</code> and <code>everything</code> tags, or it is
+    never asked for.</div>`;
+  h += `<div style="margin-top:6px;color:var(--yellow)">Nothing here has been
+    tried on a device. Build one avatar and check it loads before a batch.</div>`;
+  return h;
 }
 
 function showTray() {
@@ -2736,6 +3546,24 @@ function activateCursor() {
   if (!inBundle && activeTab === "bundles") { selBundle = row; enterBundle(row); }
   else openAtCursor();
 }
+
+// Back and forward come first, before the typing guard, because Alt+← has to
+// work while the cursor is still sitting in the search box.
+document.addEventListener("keydown", ev => {
+  if (!ev.altKey || ev.ctrlKey || ev.metaKey) return;
+  if (ev.key === "ArrowLeft")  { ev.preventDefault(); navBack(); }
+  if (ev.key === "ArrowRight") { ev.preventDefault(); navFwd(); }
+});
+
+// The side buttons on a mouse, which is what people with one actually reach
+// for. The browser's own history is not ours to move, so stop the default.
+document.addEventListener("mouseup", ev => {
+  if (ev.button === 3) { ev.preventDefault(); navBack(); }
+  if (ev.button === 4) { ev.preventDefault(); navFwd(); }
+});
+document.addEventListener("mousedown", ev => {
+  if (ev.button === 3 || ev.button === 4) ev.preventDefault();
+});
 
 document.addEventListener("keydown", ev => {
   const tag = (ev.target.tagName || "").toLowerCase();

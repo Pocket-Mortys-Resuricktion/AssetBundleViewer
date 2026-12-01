@@ -38,6 +38,14 @@ on:
         description: "Rescan the bundles instead of using the committed catalog"
         type: boolean
         default: false
+      cut:
+        description: "Cut content: 'skip' leaves it out of this build"
+        required: false
+        default: ""
+      beta:
+        description: "Label this build as a beta, e.g. v1.3-beta (blank = the real site)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -76,19 +84,67 @@ jobs:
       # Rendering is the slow part, and it only changes when the bundles or
       # the renderer change. A fix to the viewer should not cost half an hour,
       # so keep the rendered assets and reuse them.
+      # Restore and save are split on purpose. actions/cache saves the path
+      # at the end of the job, so a single cache step would bake the cut
+      # content into the cache and keep handing it back on later runs -
+      # including runs asked to leave it out. Saving before that step is
+      # added keeps the cache to what it is for: the slow render.
       - name: Restore rendered assets
-        uses: actions/cache@v4
+        id: rendered
+        uses: actions/cache/restore@v4
         with:
           path: site
           key: site-${{ hashFiles('catalog.json', 'tools/prerender.py', 'bundle_io.py', 'typetrees/*.json') }}-${{ inputs.types }}
 
       - name: Render every asset
         run: |
-          if [ -n "${{ inputs.types }}" ]; then
-            python tools/prerender.py AssetBundles -o site --resume --only "${{ inputs.types }}"
-          else
-            python tools/prerender.py AssetBundles -o site --resume
+          args=(AssetBundles -o site --resume)
+          if [ -n "${{ inputs.types }}" ]; then args+=(--only "${{ inputs.types }}"); fi
+          if [ -n "${{ inputs.beta }}" ]; then args+=(--beta "${{ inputs.beta }}"); fi
+          python tools/prerender.py "${args[@]}"
+
+      - name: Keep the rendered assets for next time
+        if: steps.rendered.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: site
+          key: ${{ steps.rendered.outputs.cache-primary-key }}
+
+      # The cut-content scrape is 200 GB of APKs on one person's disk and is
+      # never going in the repository. What travels is the small archive built
+      # from it, attached to a release, so the site takes it from there. No
+      # release asset, no Cut tab: the viewer hides the tab and nothing else
+      # about the site changes.
+      - name: Add the cut-content archive, if a release has one
+        if: ${{ inputs.cut != 'skip' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          # No tag means the latest release. Asking for the asset and seeing
+          # whether it arrives is steadier than interrogating the API for
+          # which release happens to carry it.
+          mkdir -p /tmp/cut
+          if ! gh release download --pattern '*cut-content.zip' --dir /tmp/cut; then
+            echo "::notice::No release carries a cut-content zip yet, so the Cut tab stays hidden."
+            exit 0
           fi
+          zip=$(find /tmp/cut -name '*cut-content.zip' | head -1)
+          if [ -z "$zip" ]; then
+            echo "::notice::Nothing matched, so the Cut tab stays hidden."
+            exit 0
+          fi
+          unzip -q "$zip" -d /tmp/cutx
+          # The archive holds one top-level folder named for the release.
+          inner=$(find /tmp/cutx -mindepth 1 -maxdepth 1 -type d | head -1)
+          if [ ! -f "$inner/cut_content.json" ]; then
+            echo "::warning::$zip has no cut_content.json in it; skipping."
+            exit 0
+          fi
+          cp "$inner/cut_content.json" site/
+          rm -rf site/cut
+          cp -r "$inner/cut" site/cut
+          echo "cut content: $(find site/cut -type f | wc -l) files, $(du -sm --apparent-size site/cut | cut -f1) MB"
 
       - name: Size report
         run: |
@@ -112,7 +168,8 @@ jobs:
           echo "site content is ${size} MB across ${files} files"
           if [ "$size" -gt 1000 ]; then
             echo "::error::The site is ${size} MB of content, over the 1 GB Pages limit."
-            echo "::error::Publish fewer types, e.g. types: Texture2D,Sprite,AudioClip,TextAsset,MonoBehaviour"
+            echo "::error::Run again with cut: skip, or publish fewer types, e.g."
+            echo "::error::types: Texture2D,Sprite,TextAsset,MonoBehaviour"
             exit 1
           fi
           if [ "$size" -gt 900 ]; then

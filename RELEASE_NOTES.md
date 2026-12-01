@@ -1,3 +1,74 @@
+# v1.3 — Cut content, and a bundle maker that tells you what else to change
+
+**DRAFT.** Nothing here has been through a real test pass yet, and the bundle
+maker's internal route has never been tried on a device. Edit freely.
+
+Look inside every asset bundle in *Pocket Mortys*, export anything you find,
+put your own version back in — and now build bundles of your own.
+
+---
+
+## Cut content
+
+A new **Cut** tab holds **1,907 assets that were in an older build and are not
+in 2.41.0 any more**, pulled from a scrape of 102 APKs going back to 1.0.5.
+Sprites, textures, app icons, sounds, and 844 removed MonoScripts — each with
+the versions it appeared in, where it lived in the build, and why it counts as
+cut.
+
+Advertising-SDK files and Unity's own built-ins are indexed but hidden behind
+a checkbox. They shipped inside the APK, but they are not Pocket Mortys.
+
+Offline too: unzip `…-cut-content.zip` beside `catalog_viewer.html` and the
+tab appears in the desktop version.
+
+## Build your own bundle
+
+**✚ New bundle** in the toolbar, when the local server is running. Give it a
+name, drop in your PNGs, say what you are adding, and it builds the bundle and
+every edit the game needs to notice it.
+
+The point is the part people miss. Adding a new avatar means changing four
+other things, and every one of them fails *silently* — the game logs nothing
+of its own, so a mistake just means nothing appears. So the panel lists them
+before it builds anything:
+
+| | |
+|---|---|
+| `BundleAssetAssignment` in `appdata` | which bundle an asset id lives in |
+| `PlayerAvatarInfo` in `spdata` | the avatar the shop offers |
+| `MortyInfo` in `spdata` | stats, division, attacks, dex number |
+| the `PlayerAvatar` / `Morty` sections in `text` | the name, in 11 languages |
+| `manifest.json` | so the bundle is asked for at all |
+
+All of it done for you, with the files laid out where the game actually reads
+them.
+
+**Avatars and Mortys.** A Morty needs stats, an element, a division and an
+attack list, so the row grows those fields when you pick one.
+
+**External or internal.** External joins the downloaded bundles in Unity's
+cache: copy the files across and play. Internal packs into the APK, which also
+needs the APK rebuilt, all 155 bundles present, and the loader patched —
+the panel says so, and says which parts it cannot do for you. **The internal
+route is not verified.**
+
+## Smaller things
+
+- **Back and forward**, with Alt+← / Alt+→ and the side buttons on a mouse.
+  Following a dependency and coming back no longer loses your search, your
+  page or the asset you had open.
+- **The website is 156 MB smaller.** Its audio is published as Ogg Vorbis
+  rather than WAV: 312 clips, 173 MB down to 17 MB, which browsers play just
+  the same. The desktop version still hands you the untouched WAV.
+- **Exports land where the game reads them.** A rebuilt bundle used to be
+  written under its own name, which the game never opens: a downloaded bundle
+  is only ever read out of Unity's cache, and only uncompressed. Builds now
+  produce that layout, with the right version folder when you point the server
+  at a cache pulled off your device.
+
+---
+
 # v1.2 — Works on a phone, real categories, and a real zip online
 
 Look inside every asset bundle in *Pocket Mortys*, export anything you find,

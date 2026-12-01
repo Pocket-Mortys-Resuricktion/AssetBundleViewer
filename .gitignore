@@ -92,6 +92,9 @@ htmlcov/
 # 180 MB zip anywhere else should not be committed either.
 *.zip
 
+# A commit message drafted for you to use with -F, not part of the project.
+COMMIT_MESSAGE.txt
+
 # ─────────────────────────────────────────────────────────────────────
 #  Editors and operating systems
 # ─────────────────────────────────────────────────────────────────────

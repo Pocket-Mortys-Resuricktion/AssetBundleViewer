@@ -10,3 +10,9 @@ Pillow>=10.0              # decoding and encoding textures
 texture2ddecoder>=1.0
 etcpak>=0.9
 astc-encoder-py>=0.1.10
+
+# Only the published web copy needs this: it re-encodes the exported audio as
+# Ogg Vorbis, which took 312 clips from 173 MB to 17 MB and is the difference
+# between fitting on GitHub Pages and not. The desktop version never calls it
+# and works without it - prerender falls back to writing WAV and says so.
+soundfile>=0.12           # Ogg Vorbis, via the libsndfile it ships with

@@ -43,6 +43,7 @@ except ImportError:
 
 try:
     import bundle_io
+    import bundle_maker
 except ImportError as exc:
     print(f"ERROR: could not import bundle_io: {exc}")
     print("Run this script from the folder it lives in.")
@@ -64,6 +65,10 @@ class State:
         self.catalog: List[dict] = []
         self.catalog_path: str = ""
         self.out_dir: Path = HERE / "exports"
+        # The game's own UnityCache/Shared, pulled off the device. With it a
+        # build knows which version folder each downloaded bundle has to land
+        # in; without it that folder has to be named by hand afterwards.
+        self.cache_root: Optional[Path] = None
         self.token: str = ""
         self.require_token: bool = True
         self.allow_cors: bool = False
@@ -639,6 +644,22 @@ def build():
         "url": f"/api/download?job={job}&name={os.path.basename(path)}",
     } for path in written]
 
+    # The files above are named for reading. The game reads a downloaded
+    # bundle only out of its cache folder, never as a loose file, so lay a
+    # second copy out at the paths it really uses - otherwise a correct
+    # rebuild gets copied back under its own name and nothing happens.
+    install: dict = {}
+    try:
+        # Built again with no compression on purpose: every bundle in the
+        # game's cache is stored uncompressed, so that is the form the copy
+        # going back into the cache has to be in.
+        install = bundle_io.install_tree(
+            bundle_io.build_changed(session["env"], "none"),
+            str(target / "game-files"),
+            str(state.cache_root) if state.cache_root else None)
+    except Exception as exc:
+        install = {"error": explain(exc)}
+
     (target / "_changes.json").write_text(
         json.dumps({"bundle": filename, "pack": pack,
                     "changes": session["changes"]}, indent=2),
@@ -663,6 +684,7 @@ def build():
         "pack": pack,
         "files": files,
         "note": note,
+        "install": install,
     })
 
 
@@ -700,6 +722,233 @@ def builds():
     return jsonify({"out_dir": str(state.out_dir), "builds": rows[:50]})
 
 
+# -- Making a new bundle -----------------------------------------------------
+#
+# Editing an existing bundle and adding one the game has never seen are
+# different jobs. Adding needs a bundle of its own plus edits to three shipped
+# ones, and every way of getting it wrong is silent, so the planning step is
+# separate: you can see what a build would change before anything is built.
+
+def _content_specs(raw: str) -> List[object]:
+    """Parse the rows the viewer sends as JSON, avatars and Mortys alike."""
+    try:
+        rows = json.loads(raw or "[]")
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"avatars was not valid JSON: {exc}") from exc
+    if not isinstance(rows, list):
+        raise ValueError("avatars must be a list")
+
+    specs = []
+    for row in rows:
+        def_id = str(row.get("def_id", "")).strip()
+        asset_id = str(row.get("asset_id", "")).strip()
+        name = str(row.get("name", "")).strip()
+        if not (def_id and asset_id and name):
+            raise ValueError("every avatar needs an id, an asset id and a name")
+        wanted = "Morty" if str(row.get("kind", "avatar")).lower() == "morty"             else "Character"
+        if not asset_id.startswith(wanted):
+            raise ValueError(
+                f"asset id {asset_id!r} must start with {wanted!r} - the loader "
+                "builds its sprite names out of it")
+        kind = str(row.get("kind", "avatar")).strip().lower()
+        if kind == "morty":
+            def whole(key, fallback):
+                try:
+                    return int(str(row.get(key, "")).strip() or fallback)
+                except ValueError:
+                    raise ValueError(f"{key} must be a whole number for {def_id}")
+            number = str(row.get("number", "")).strip()
+            specs.append(bundle_maker.MortySpec(
+                def_id=def_id, asset_id=asset_id, name=name,
+                description=str(row.get("description", "")),
+                characteristic=str(row.get("characteristic", "")),
+                number=int(number) if number else None,
+                gender=str(row.get("gender", "MALE")).upper(),
+                elementtype=str(row.get("elementtype", "Rock")),
+                division=str(row.get("division", "1")),
+                badgereq=str(row.get("badgereq", "0")),
+                attacks=str(row.get("attacks", "")),
+                hpbase=whole("hpbase", 80), attackbase=whole("attackbase", 80),
+                defencebase=whole("defencebase", 80), speedbase=whole("speedbase", 80),
+                in_gacha=bool(row.get("in_gacha", True)),
+            ))
+            continue
+        order = row.get("display_order")
+        specs.append(bundle_maker.AvatarSpec(
+            def_id=def_id, asset_id=asset_id, name=name,
+            category=str(row.get("category", "Rick")),
+            cost=str(row.get("cost", "0")),
+            currency=str(row.get("currency", "coin")),
+            in_gacha=bool(row.get("in_gacha", True)),
+            display_order=int(order) if str(order or "").strip() else None,
+        ))
+    return specs
+
+
+def _donors(need: int) -> List[dict]:
+    """Bundles big enough to clone, smallest adequate one first.
+
+    The donor only supplies scaffolding, so the best one is the smallest that
+    still has a sprite/texture pair for every picture - anything larger just
+    carries dead weight that has to be flattened to 1x1.
+    """
+    rows = []
+    for entry in state.catalog:
+        if entry.get("origin") != "external" or not entry.get("valid"):
+            continue
+        counts = entry.get("type_counts") or {}
+        pairs = min(counts.get("Sprite", 0), counts.get("Texture2D", 0))
+        if pairs >= max(need, 1):
+            rows.append({"id": entry.get("derived_name") or entry["filename"],
+                         "pairs": pairs, "size_human": entry.get("size_human", "")})
+    rows.sort(key=lambda r: (r["pairs"], r["id"]))
+    return rows[:25]
+
+
+@app.route("/api/bundle/plan", methods=["POST", "OPTIONS"])
+def bundle_plan():
+    """Say what a build would contain and change. Writes nothing."""
+    if request.method == "OPTIONS":
+        return "", 204
+    if not state.index:
+        return jsonify({"error": "No bundle folder is loaded."}), 400
+
+    payload = request.get_json(silent=True) or {}
+    names = [str(n) for n in (payload.get("names") or [])]
+    if not names:
+        return jsonify({"error": "No art files were named."}), 400
+
+    stems = [os.path.splitext(os.path.basename(n))[0] for n in names]
+    report = bundle_maker.sprite_set_report(stems)
+
+    try:
+        specs = _content_specs(json.dumps(payload.get("avatars") or []))
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+
+    problems = [f"No sprite here is called {s.asset_id}<suffix>, so "
+                f"{s.def_id} would have nothing to show."
+                for s in specs if s.asset_id not in report]
+
+    target = str(payload.get("target", bundle_maker.EXTERNAL)).strip().lower()
+    if target not in bundle_maker.TARGETS:
+        return jsonify({"error": f"target must be one of "
+                                 f"{', '.join(bundle_maker.TARGETS)}."}), 400
+    return jsonify({
+        "ok": True,
+        "sprites": len(stems),
+        "target": target,
+        "requires": bundle_maker.requirements(
+            str(payload.get("bundle_id") or "your bundle"), specs, target),
+        "donors": _donors(len(stems)),
+        "characters": {k: {"have": v["have"], "missing": v["missing"],
+                           "complete": v["complete"]}
+                       for k, v in sorted(report.items())},
+        "problems": problems,
+    })
+
+
+@app.route("/api/bundle/make", methods=["POST", "OPTIONS"])
+def bundle_make():
+    """Build the new bundle, wire it up, and lay everything out for the game."""
+    if request.method == "OPTIONS":
+        return "", 204
+    if not state.index:
+        return jsonify({"error": "No bundle folder is loaded."}), 400
+
+    bundle_id = (request.form.get("bundle_id") or "").strip()
+    donor_id = (request.form.get("donor") or "ep310").strip()
+    # Not "target": that name is the output folder a few lines down, and
+    # the folder won the collision - which routed every internal build
+    # quietly back out through the external branch.
+    install_as = (request.form.get("target") or bundle_maker.EXTERNAL).strip().lower()
+    if install_as not in bundle_maker.TARGETS:
+        return jsonify({"error": f"target must be one of "
+                                 f"{', '.join(bundle_maker.TARGETS)}."}), 400
+    uploads = request.files.getlist("art")
+    if not uploads:
+        return jsonify({"error": "No art was uploaded."}), 400
+
+    try:
+        specs = _content_specs(request.form.get("avatars") or "[]")
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+
+    donor = state.index.resolve_in_dir(f"{donor_id}.assetbundle")
+    if not donor:
+        return jsonify({"error": f"Donor {donor_id}.assetbundle is not in the "
+                                 f"bundle folder."}), 400
+
+    sprites = []
+    for upload in uploads:
+        stem = os.path.splitext(os.path.basename(upload.filename or ""))[0]
+        if not stem:
+            continue
+        try:
+            sprites.append(bundle_maker.NewSprite.from_png(stem, upload.read()))
+        except Exception as exc:
+            return jsonify({"error": f"{upload.filename} is not an image "
+                                     f"this can read: {explain(exc)}"}), 422
+
+    try:
+        built = bundle_maker.make_bundle(bundle_id, sprites, donor, state.index)
+    except Exception as exc:
+        return jsonify({"error": explain(exc)}), 422
+
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    job = f"{stamp}_new_{bundle_io.safe_filename(bundle_id, 'bundle')}"
+    target = state.out_dir / job
+    target.mkdir(parents=True, exist_ok=True)
+    (target / f"{bundle_id}.assetbundle").write_bytes(built.payload)
+
+    items = [(f"{bundle_id}.assetbundle", built.payload)]
+    warnings = list(built.warnings)
+    companions = []
+    if specs:
+        try:
+            plans, companion_warnings = bundle_maker.plan_companions(
+                bundle_id, specs, state.index)
+            warnings.extend(companion_warnings)
+            companions = [{"bundle": c.bundle, "asset": c.asset,
+                           "summary": c.summary} for c in plans]
+            items.extend(bundle_maker.apply_companions(plans, state.index))
+        except Exception as exc:
+            return jsonify({"error": explain(exc)}), 422
+    else:
+        warnings.append("Nothing was added to the game's tables, so no asset id "
+                        "points at this bundle and the game will never load "
+                        "anything out of it.")
+
+    version = bundle_maker.bundle_version(built.payload)
+    try:
+        install = bundle_io.install_tree(
+            items, str(target / "game-files"),
+            str(state.cache_root) if state.cache_root else None,
+            versions={bundle_id: version}, target=install_as)
+    except Exception as exc:
+        install = {"error": explain(exc)}
+
+    manifest = bundle_maker.manifest_entries(items, install_as)
+    (target / "manifest-additions.json").write_text(
+        json.dumps(manifest, indent=2), encoding="utf-8")
+
+    files = [{"name": f.name, "size_human": bundle_io.format_size(f.stat().st_size),
+              "url": f"/api/download?job={job}&name={f.name}"}
+             for f in sorted(target.iterdir()) if f.is_file()]
+
+    return jsonify({
+        "ok": True, "job": job, "folder": str(target),
+        "bundle_id": bundle_id, "version": version,
+        "size_human": bundle_io.format_size(len(built.payload)),
+        "cab": built.cab, "emptied": built.emptied,
+        "sprites": built.sprites, "asset_ids": built.asset_ids,
+        "companions": companions, "warnings": warnings,
+        "files": files, "install": install,
+        "manifest": manifest, "target": install_as,
+        "requires": bundle_maker.requirements(bundle_id, specs, install_as),
+    })
+
+
 # -- Start up ----------------------------------------------------------------
 
 def load_catalog(explicit: str = "") -> None:
@@ -727,6 +976,9 @@ def main() -> int:
     parser.add_argument("-p", "--port", type=int, default=7777)
     parser.add_argument("-c", "--catalog", default="", help="path to catalog.json")
     parser.add_argument("-o", "--out", default="", help="where built bundles go")
+    parser.add_argument("--game-cache", default="",
+                        help="the UnityCache/Shared folder pulled off the device, "
+                             "so rebuilt bundles land in the right version folder")
     parser.add_argument("--no-browser", action="store_true",
                         help="do not open a browser window")
     parser.add_argument("--no-token", action="store_true",
@@ -750,6 +1002,15 @@ def main() -> int:
         else HERE / "exports"
     state.out_dir.mkdir(parents=True, exist_ok=True)
     print(f"  Exports to : {state.out_dir}")
+
+    if args.game_cache:
+        cache = Path(args.game_cache).expanduser().resolve()
+        if cache.is_dir():
+            state.cache_root = cache
+            n = sum(1 for d in cache.iterdir() if d.is_dir())
+            print(f"  Game cache : {cache} ({n} bundles)")
+        else:
+            print(f"  Game cache : {cache} does not exist - ignoring")
 
     load_catalog(args.catalog)
 

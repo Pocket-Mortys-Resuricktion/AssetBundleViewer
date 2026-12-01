@@ -298,3 +298,68 @@ def test_safe_filename_strips_path_characters(raw):
     cleaned = bundle_io.safe_filename(raw)
     assert not any(ch in cleaned for ch in '/\\:"*?<>|')
     assert cleaned
+
+
+# -- Putting a rebuilt bundle back where the game reads it -------------------
+#
+# The bug these pin: a downloaded bundle handed back under its own name is
+# never opened by the game, so a correct rebuild looks like it did nothing.
+
+@pytest.mark.parametrize("version,folder", [
+    (1003, "000000000000000000000000eb030000"),   # anime101, read off the device
+    (2003, "000000000000000000000000d3070000"),   # appdata
+    (219,  "000000000000000000000000db000000"),   # preload
+    (3,    "00000000000000000000000003000000"),
+    (3010008, "000000000000000000000000d8ed2d00"),   # tg010, the highest on the device
+])
+def test_cache_folder_name_matches_the_game(version, folder):
+    assert bundle_io.cache_folder_name(version) == folder
+    assert bundle_io.cache_folder_version(folder) == version
+
+
+def test_cache_folder_version_ignores_a_real_hash():
+    # A genuine 128-bit Hash128 is not a version we can read back out.
+    assert bundle_io.cache_folder_version("1e35d5866f1064e829da54fccd275002") is None
+    assert bundle_io.cache_folder_version("not-a-folder") is None
+
+
+def test_install_tree_uses_the_version_folder_the_device_already_has(tmp_path):
+    cache = tmp_path / "Shared"
+    (cache / "anime101" / bundle_io.cache_folder_name(1003)).mkdir(parents=True)
+    (cache / "anime101" / bundle_io.cache_folder_name(1003) / "__data").write_bytes(b"old")
+
+    out = bundle_io.install_tree([("anime101.assetbundle", b"UnityFS-new")],
+                                 str(tmp_path / "game-files"), str(cache))
+
+    landed = (tmp_path / "game-files" / "UnityCache" / "Shared" / "anime101"
+              / bundle_io.cache_folder_name(1003))
+    assert (landed / "__data").read_bytes() == b"UnityFS-new"
+    assert (landed / "__info").read_text().startswith("-1\n")
+    assert (landed / "__info").read_text().endswith("__data\n")
+    assert out["unknown_versions"] == []
+    assert out["placed"][0]["version"] == 1003
+    # and the original is untouched
+    assert (cache / "anime101" / bundle_io.cache_folder_name(1003) / "__data").read_bytes() == b"old"
+
+
+def test_install_tree_says_so_when_it_cannot_know_the_version(tmp_path):
+    out = bundle_io.install_tree([("anime101.assetbundle", b"UnityFS-new")],
+                                 str(tmp_path / "game-files"))
+
+    assert out["unknown_versions"] == ["anime101"]
+    assert not out["placed"][0]["version_known"]
+    placeholder = (tmp_path / "game-files" / "UnityCache" / "Shared" / "anime101"
+                   / bundle_io.VERSION_PLACEHOLDER / "__data")
+    assert placeholder.read_bytes() == b"UnityFS-new"
+    assert bundle_io.VERSION_PLACEHOLDER in (tmp_path / "game-files" / "INSTALL.txt").read_text()
+
+
+def test_install_tree_keeps_apk_files_out_of_the_cache(tmp_path):
+    name = "ASGLogo-7a4755214b9ea4b4ca1b0e5ad6ad4bbc.assetbundle"
+
+    out = bundle_io.install_tree([(name, b"serialized")], str(tmp_path / "game-files"))
+
+    assert out["placed"][0]["where"] == "apk"
+    assert (tmp_path / "game-files" / "apk" / "assets" / "bin" / "Data"
+            / "7a4755214b9ea4b4ca1b0e5ad6ad4bbc").read_bytes() == b"serialized"
+    assert not (tmp_path / "game-files" / "UnityCache").exists()

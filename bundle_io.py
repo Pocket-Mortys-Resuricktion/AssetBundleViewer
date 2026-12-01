@@ -16,6 +16,7 @@ describe       Builds one catalog entry for a bundle.
 export_asset   Turns an asset into a file you can save (PNG, WAV, TXT, JSON, OBJ).
 import_asset   Replaces an asset inside a loaded bundle from a file you supply.
 repack         Writes the modified bundle back out.
+install_tree   Lays those files out the way the game expects to find them.
 
 Requires UnityPy (>= 1.20). Pillow comes with UnityPy and is used for images.
 """
@@ -26,6 +27,7 @@ import io
 import json
 import os
 import re
+import time
 import zipfile
 from collections import OrderedDict
 from dataclasses import dataclass, field
@@ -49,6 +51,9 @@ __all__ = [
     "invalidate_caches",
     "load_typetrees",
     "repack",
+    "install_tree",
+    "cache_folder_name",
+    "cache_folder_version",
     "Exported",
     "ImportResult",
     "format_size",
@@ -1434,3 +1439,275 @@ def repack(env: Environment, out_dir: str, pack: str = "lz4") -> List[str]:
         target.write_bytes(payload)
         written.append(str(target))
     return written
+
+
+# ---------------------------------------------------------------------------
+# Putting the rebuilt files back where the game reads them
+# ---------------------------------------------------------------------------
+#
+# A rebuilt bundle written out under its own name is correct but unusable, and
+# that is the trap. The bytes are right - a downloaded Pocket Mortys bundle is
+# a plain UnityFS file and the cache stores it verbatim, with no wrapper of any
+# kind. What is wrong is the place. The game never opens a loose bundle file:
+# it calls UnityWebRequestAssetBundle.GetAssetBundle(url, version, 0), which
+# goes through Unity's own cache and reads
+#
+#     UnityCache/Shared/<bundle id>/<version folder>/__data
+#
+# So handing back "anime101.assetbundle" leaves the real anime101 exactly where
+# it was and the edit silently does nothing. Everything below exists to lay the
+# files out at that path instead.
+
+# CACHE_FORM
+# -----------
+# The cached copy is not the file that was downloaded. Compare any of the 155
+# bundles the game has cached against the same bundle as it is served:
+#
+#   anime101  served   515,596 bytes  flags 0x243  LZ4HC   revision 2022.3.62f1
+#   anime101  cached 1,221,014 bytes  flags 0x0c0  none    revision 2022.3.62f2
+#
+# Every one of the 155 differs the same way, and none matches byte for byte.
+# Unity decompresses a bundle on its way into the cache so it can map the file
+# straight into memory, and the directory moves to the end. So a bundle that is
+# correct as a download is still the wrong shape for the place it has to go.
+#
+# That is why the cache copy is built with pack="none": it is written in the
+# form Unity itself writes there, rather than the form it is served in.
+
+#: Unity writes one of these beside every cached __data.
+#: Line 1 is the expiry (-1, never), line 2 a timestamp, line 3 the file count,
+#: then one line per file. Read off the game's own cache, which is uniform
+#: across all 155 bundles.
+_CACHE_INFO = "-1\n{stamp}\n1\n__data\n"
+
+#: What goes in place of the version folder when we have not been shown the
+#: game's cache and therefore cannot know which version the save asks for.
+VERSION_PLACEHOLDER = "__PUT_ME_IN_THE_EXISTING_VERSION_FOLDER__"
+
+
+def cache_folder_name(version: int) -> str:
+    """
+    The folder Unity caches a given bundle version under.
+
+    It is a Hash128 printed as 32 hex digits, and for these bundles only the
+    last four bytes are used, little-endian. Version 1003 is stored as
+    ``000000000000000000000000eb030000``. Checked against all 155 folders in
+    the game's own cache.
+    """
+    if not 0 <= int(version) <= 0xFFFFFFFF:
+        raise ValueError(f"version {version} does not fit in 32 bits")
+    return "0" * 24 + int(version).to_bytes(4, "little").hex()
+
+
+def cache_folder_version(folder: str) -> Optional[int]:
+    """The version a cache folder name encodes, or None if it is not one."""
+    name = os.path.basename(str(folder).strip())
+    if len(name) != 32 or not re.fullmatch(r"[0-9a-f]{32}", name, re.IGNORECASE):
+        return None
+    if name[:24] != "0" * 24:
+        return None            # a real 128-bit hash; not ours to decode
+    return int.from_bytes(bytes.fromhex(name[24:]), "little")
+
+
+def _cached_version_dir(cache_root: Optional[Path], bundle_id: str) -> Optional[str]:
+    """The version folder this bundle already has on the device, if we can see it."""
+    if not cache_root:
+        return None
+    here = Path(cache_root) / bundle_id
+    if not here.is_dir():
+        return None
+    # There is exactly one per bundle in practice. If a device somehow holds
+    # two, the newest is the one the game is using.
+    folders = sorted((d for d in here.iterdir() if d.is_dir()),
+                     key=lambda d: d.stat().st_mtime, reverse=True)
+    return folders[0].name if folders else None
+
+
+def install_tree(items: Iterable[Tuple[str, bytes]], out_dir: str,
+                 cache_root: Optional[str] = None,
+                 versions: Optional[Dict[str, int]] = None,
+                 target: str = "external") -> Dict[str, Any]:
+    """
+    Write each rebuilt file to the path, and in the form, the game reads.
+
+    ``items`` is ``(file name, bytes)`` pairs - what :func:`build_changed`
+    returns. Build them with ``pack="none"``: see CACHE_FORM below. The result
+    is a folder you can copy onto a device as-is, plus a record of what went
+    where.
+
+    Pass ``cache_root`` - the ``UnityCache/Shared`` folder pulled off the
+    device - and every downloaded bundle lands in the version folder the save
+    is already asking for, which is the only version that will be loaded.
+
+    ``versions`` maps a bundle id to the version you are declaring for it in
+    the manifest. A bundle the game has never seen has no cache folder to
+    match, but its version is yours to choose, so it is known after all.
+
+    Where neither says anything the folder is named
+    :data:`VERSION_PLACEHOLDER` and INSTALL.txt says what to rename it to.
+
+    ``target="internal"`` lays the same bundles out for StreamingAssets inside
+    the APK instead of for the cache. That is a different install route, not a
+    different folder: it needs the APK rebuilt, every bundle present, and the
+    loader patched to reach the local stage at all.
+    """
+    root = Path(os.path.abspath(out_dir))
+    cache = Path(cache_root).resolve() if cache_root else None
+    if cache and not cache.is_dir():
+        raise ValueError(f"{cache} is not a folder. Point this at the "
+                         f"UnityCache/Shared folder pulled off the device.")
+
+    stamp = int(time.time())
+    placed: List[Dict[str, Any]] = []
+
+    for name, payload in items:
+        name = os.path.basename(name)
+        if name.startswith("_"):            # _changes.json and friends
+            continue
+        origin = bundle_origin(name)
+
+        if origin == EXTERNAL and target == "internal":
+            # StreamingAssets keeps bundles as ordinary files under their own
+            # names, which is the one place in the game that does.
+            bundle_id = os.path.splitext(name)[0]
+            where = root / "apk" / "assets" / "AssetBundles" / "Android"
+            where.mkdir(parents=True, exist_ok=True)
+            (where / f"{bundle_id}.assetbundle").write_bytes(payload)
+            placed.append({
+                "source": name, "where": "streamingassets",
+                "bundle_id": bundle_id,
+                "path": str((where / f"{bundle_id}.assetbundle").relative_to(root)),
+                "version": (versions or {}).get(bundle_id),
+                "version_known": True,
+            })
+        elif origin == EXTERNAL:
+            bundle_id = os.path.splitext(name)[0]
+            folder = _cached_version_dir(cache, bundle_id)
+            if folder is None and versions and bundle_id in versions:
+                folder = cache_folder_name(versions[bundle_id])
+            target = (root / "UnityCache" / "Shared" / bundle_id /
+                      (folder or VERSION_PLACEHOLDER))
+            target.mkdir(parents=True, exist_ok=True)
+            (target / "__data").write_bytes(payload)
+            (target / "__info").write_text(_CACHE_INFO.format(stamp=stamp),
+                                           encoding="utf-8")
+            placed.append({
+                "source": name,
+                "where": "cache",
+                "bundle_id": bundle_id,
+                "path": str((target / "__data").relative_to(root)),
+                "version": cache_folder_version(folder) if folder else None,
+                "version_known": folder is not None,
+            })
+        else:
+            target = root / "apk" / "assets" / "bin" / "Data"
+            target.mkdir(parents=True, exist_ok=True)
+            real = source_name(name)
+            (target / real).write_bytes(payload)
+            placed.append({
+                "source": name,
+                "where": "apk",
+                "bundle_id": real,
+                "path": str((target / real).relative_to(root)),
+                "version": None,
+                "version_known": True,
+            })
+
+    (root / "INSTALL.txt").write_text(_install_text(placed, cache is not None),
+                                      encoding="utf-8")
+    return {
+        "dir": str(root),
+        "placed": placed,
+        "cache_seen": cache is not None,
+        "unknown_versions": [p["bundle_id"] for p in placed
+                             if p["where"] == "cache" and not p["version_known"]],
+    }
+
+
+def _install_text(placed: List[Dict[str, Any]], saw_cache: bool) -> str:
+    """Instructions written beside the tree, for whoever has to install it."""
+    pkg = "com.turner.pocketmorties"
+    cached = [p for p in placed if p["where"] == "cache"]
+    apk = [p for p in placed if p["where"] == "apk"]
+    streamed = [p for p in placed if p["where"] == "streamingassets"]
+    out = [
+        "How to put these files back into the game",
+        "=" * 41, "",
+        "A rebuilt bundle on its own is not something the game will read.",
+        "These are the same files at the paths it does read, written",
+        "uncompressed, which is the form the cache holds them in.", "",
+    ]
+
+    if cached:
+        out += [
+            f"DOWNLOADED BUNDLES ({len(cached)})", "-" * 19, "",
+            "The game does not open these as files. Unity caches them, and it",
+            "only ever reads the cached copy, so that is the copy to replace.",
+            "",
+            f"  adb push UnityCache /sdcard/Android/data/{pkg}/files/", "",
+        ]
+        for p in cached:
+            out.append(f"  {p['bundle_id']:<24} -> {p['path']}")
+        out.append("")
+        unknown = [p for p in cached if not p["version_known"]]
+        if unknown:
+            out += [
+                "!! The version folder is a guess for the bundles below, because",
+                "   this build was made without a copy of the game's cache. On the",
+                f"   device, look in .../files/UnityCache/Shared/<id>/ - there is",
+                "   one folder named with 32 hex digits. Rename",
+                f"   '{VERSION_PLACEHOLDER}' to match it, or copy __data into it.", "",
+            ]
+            for p in unknown:
+                out.append(f"     {p['bundle_id']}")
+            out += ["",
+                "   Next time, point the build at the pulled cache folder and this",
+                "   is filled in for you:", "",
+                f"     adb pull /sdcard/Android/data/{pkg}/files/UnityCache/Shared", ""]
+        elif saw_cache:
+            out += ["Version folders were read from your copy of the game's cache,",
+                    "so these match what the save is asking for.", ""]
+        out += [
+            "Changing a bundle without changing its version only works because",
+            "you are replacing the cache itself. Do not clear the cache after",
+            "pushing, or the game will go looking for the originals.", "",
+        ]
+
+    if streamed:
+        out += [
+            f"BUNDLES FOR INSIDE THE APK ({len(streamed)})", "-" * 28, "",
+            "These go into the APK at assets/AssetBundles/Android/, which the",
+            "local stage of the loader reads. Copy them in, rebuild and",
+            "re-sign the APK.", "",
+        ]
+        for p in streamed:
+            out.append(f"  {p['bundle_id']:<24} -> {p['path']}")
+        out += ["",
+            "Three things decide whether this route works at all, and none of",
+            "them is about these files:", "",
+            "  * manifest.json beside them has to list every bundle, and",
+            "    declare \"version\":\"1011\" or higher. A save already holds",
+            "    1011, and a lower number loses.",
+            "  * the preload tag is not enough. post_tutorial starts by itself",
+            "    once preload succeeds, so all 155 bundles must be there.",
+            "  * on a save with a stored server manifest the local stage is",
+            "    skipped entirely, so the bundles are never looked for. That",
+            "    needs the loader patched - see PATCH-PLAN.md.", "",
+            "This route is NOT verified. The cache route is.", "",
+        ]
+
+    if apk:
+        out += [
+            f"FILES FROM INSIDE THE APK ({len(apk)})", "-" * 26, "",
+            "These are not downloaded, so there is no cache entry to replace.",
+            "They have to go back into the APK and it has to be rebuilt and",
+            "re-signed.", "",
+        ]
+        for p in apk:
+            out.append(f"  {p['path']}")
+        out.append("")
+
+    out += ["If the game freezes on the download screen after this, a bundle",
+            "failed to load. That screen has no error of its own - check logcat",
+            "for the first line mentioning AssetBundle.", ""]
+    return "\n".join(out)
