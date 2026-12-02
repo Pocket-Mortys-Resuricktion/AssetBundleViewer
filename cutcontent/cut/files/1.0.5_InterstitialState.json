@@ -1,0 +1,26 @@
+{
+ "m_Name": "InterstitialState",
+ "m_ExecutionOrder": 0,
+ "m_PropertiesHash": {
+  "bytes[0]": 184,
+  "bytes[1]": 237,
+  "bytes[2]": 59,
+  "bytes[3]": 14,
+  "bytes[4]": 210,
+  "bytes[5]": 255,
+  "bytes[6]": 13,
+  "bytes[7]": 205,
+  "bytes[8]": 184,
+  "bytes[9]": 77,
+  "bytes[10]": 153,
+  "bytes[11]": 111,
+  "bytes[12]": 173,
+  "bytes[13]": 254,
+  "bytes[14]": 38,
+  "bytes[15]": 241
+ },
+ "m_ClassName": "InterstitialState",
+ "m_Namespace": "",
+ "m_AssemblyName": "Assembly-CSharp.dll",
+ "m_IsEditorScript": false
+}

@@ -1,0 +1,25 @@
+{
+ "m_Name": "PromoPackPopupState",
+ "m_ExecutionOrder": 0,
+ "m_PropertiesHash": {
+  "bytes[0]": 101,
+  "bytes[1]": 164,
+  "bytes[2]": 188,
+  "bytes[3]": 219,
+  "bytes[4]": 132,
+  "bytes[5]": 73,
+  "bytes[6]": 159,
+  "bytes[7]": 248,
+  "bytes[8]": 61,
+  "bytes[9]": 63,
+  "bytes[10]": 254,
+  "bytes[11]": 73,
+  "bytes[12]": 123,
+  "bytes[13]": 94,
+  "bytes[14]": 202,
+  "bytes[15]": 99
+ },
+ "m_ClassName": "PromoPackPopupState",
+ "m_Namespace": "",
+ "m_AssemblyName": "Assembly-CSharp.dll"
+}

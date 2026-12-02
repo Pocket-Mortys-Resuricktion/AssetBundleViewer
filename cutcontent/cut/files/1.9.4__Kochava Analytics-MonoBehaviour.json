@@ -1,0 +1,29 @@
+{
+ "m_GameObject": {
+  "m_FileID": 0,
+  "m_PathID": 5
+ },
+ "m_Enabled": 1,
+ "m_Script": {
+  "m_FileID": 16777216,
+  "m_PathID": 4311744512
+ },
+ "m_Name": "",
+ "kochavaAppId": "",
+ "kochavaAppIdIOS": "kopocket-mortys5721127cd41dc",
+ "kochavaAppIdAndroid": "korick-morty-pocket-mortys57211337dd1a3",
+ "kochavaAppIdKindle": "",
+ "kochavaAppIdBlackberry": "",
+ "kochavaAppIdWindowsPhone": "",
+ "debugMode": 0,
+ "incognitoMode": 0,
+ "requestAttribution": 0,
+ "appVersion": "1.3.0",
+ "appIdentifier": "com.turner.pocketmorties",
+ "partnerName": "",
+ "appLimitAdTracking": 0,
+ "userAgent": "",
+ "adidSupressed": 0,
+ "appCurrency": "USD",
+ "sessionTracking": 0
+}

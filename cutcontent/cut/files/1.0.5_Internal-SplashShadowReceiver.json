@@ -1,0 +1,7 @@
+{
+ "m_Name": "Internal-SplashShadowReceiver",
+ "m_Script": "Shader \"Hidden/InternalSplashShadowReceiver\" {\nSubShader { \n Pass {\n  Cull Off\n  GpuProgramID 20110\nProgram \"vp\" {\n}\nProgram \"fp\" {\n}\n }\n}\nFallback Off\n}",
+ "m_PathName": "",
+ "m_Dependencies": [],
+ "m_ShaderIsBaked": true
+}

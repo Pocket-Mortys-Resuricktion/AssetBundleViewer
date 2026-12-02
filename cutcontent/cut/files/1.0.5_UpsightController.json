@@ -1,0 +1,26 @@
+{
+ "m_Name": "UpsightController",
+ "m_ExecutionOrder": 0,
+ "m_PropertiesHash": {
+  "bytes[0]": 237,
+  "bytes[1]": 141,
+  "bytes[2]": 50,
+  "bytes[3]": 96,
+  "bytes[4]": 156,
+  "bytes[5]": 218,
+  "bytes[6]": 68,
+  "bytes[7]": 45,
+  "bytes[8]": 211,
+  "bytes[9]": 89,
+  "bytes[10]": 160,
+  "bytes[11]": 223,
+  "bytes[12]": 181,
+  "bytes[13]": 195,
+  "bytes[14]": 185,
+  "bytes[15]": 163
+ },
+ "m_ClassName": "UpsightController",
+ "m_Namespace": "",
+ "m_AssemblyName": "Assembly-CSharp.dll",
+ "m_IsEditorScript": false
+}

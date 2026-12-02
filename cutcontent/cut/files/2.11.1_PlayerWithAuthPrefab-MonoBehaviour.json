@@ -1,0 +1,35 @@
+{
+ "m_GameObject": {
+  "m_FileID": 0,
+  "m_PathID": 1
+ },
+ "m_Enabled": 1,
+ "m_Script": {
+  "m_FileID": 16777216,
+  "m_PathID": 31943819264
+ },
+ "m_Name": "",
+ "m_SceneId": {
+  "m_Value": 0
+ },
+ "m_AssetId": {
+  "i0": 85,
+  "i1": 52,
+  "i2": 183,
+  "i3": 35,
+  "i4": 254,
+  "i5": 90,
+  "i6": 182,
+  "i7": 228,
+  "i8": 25,
+  "i9": 2,
+  "i10": 97,
+  "i11": 94,
+  "i12": 194,
+  "i13": 7,
+  "i14": 60,
+  "i15": 95
+ },
+ "m_ServerOnly": 0,
+ "m_LocalPlayerAuthority": 1
+}

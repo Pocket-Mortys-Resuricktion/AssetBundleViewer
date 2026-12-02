@@ -1,0 +1,26 @@
+{
+ "m_Name": "KochavaConfiguration",
+ "m_ExecutionOrder": -90,
+ "m_PropertiesHash": {
+  "bytes[0]": 225,
+  "bytes[1]": 126,
+  "bytes[2]": 43,
+  "bytes[3]": 244,
+  "bytes[4]": 124,
+  "bytes[5]": 15,
+  "bytes[6]": 153,
+  "bytes[7]": 192,
+  "bytes[8]": 120,
+  "bytes[9]": 98,
+  "bytes[10]": 147,
+  "bytes[11]": 216,
+  "bytes[12]": 70,
+  "bytes[13]": 67,
+  "bytes[14]": 133,
+  "bytes[15]": 238
+ },
+ "m_ClassName": "KochavaConfiguration",
+ "m_Namespace": "",
+ "m_AssemblyName": "Assembly-CSharp-firstpass.dll",
+ "m_IsEditorScript": false
+}

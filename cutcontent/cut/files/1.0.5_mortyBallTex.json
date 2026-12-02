@@ -1,0 +1,131 @@
+{
+ "m_Name": "mortyBallTex",
+ "m_Shader": {
+  "m_FileID": 1,
+  "m_PathID": 5
+ },
+ "m_ShaderKeywords": "",
+ "m_LightmapFlags": 5,
+ "m_CustomRenderQueue": -1,
+ "m_SavedProperties": {
+  "m_TexEnvs": [
+   [
+    {
+     "name": "_MainTex"
+    },
+    {
+     "m_Texture": {
+      "m_FileID": 2,
+      "m_PathID": 1
+     },
+     "m_Scale": {
+      "x": 1.0,
+      "y": 1.0
+     },
+     "m_Offset": {
+      "x": 0.0,
+      "y": 0.0
+     }
+    }
+   ]
+  ],
+  "m_Floats": [
+   [
+    {
+     "name": "_Cutoff"
+    },
+    0.5
+   ],
+   [
+    {
+     "name": "_SrcBlend"
+    },
+    1.0
+   ],
+   [
+    {
+     "name": "_DstBlend"
+    },
+    0.0
+   ],
+   [
+    {
+     "name": "_Parallax"
+    },
+    0.019999999552965164
+   ],
+   [
+    {
+     "name": "_ZWrite"
+    },
+    1.0
+   ],
+   [
+    {
+     "name": "_Glossiness"
+    },
+    0.5
+   ],
+   [
+    {
+     "name": "_BumpScale"
+    },
+    1.0
+   ],
+   [
+    {
+     "name": "_OcclusionStrength"
+    },
+    1.0
+   ],
+   [
+    {
+     "name": "_DetailNormalMapScale"
+    },
+    1.0
+   ],
+   [
+    {
+     "name": "_UVSec"
+    },
+    0.0
+   ],
+   [
+    {
+     "name": "_Mode"
+    },
+    0.0
+   ],
+   [
+    {
+     "name": "_Metallic"
+    },
+    0.0
+   ]
+  ],
+  "m_Colors": [
+   [
+    {
+     "name": "_EmissionColor"
+    },
+    {
+     "r": 0.0,
+     "g": 0.0,
+     "b": 0.0,
+     "a": 1.0
+    }
+   ],
+   [
+    {
+     "name": "_Color"
+    },
+    {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    }
+   ]
+  ]
+ }
+}

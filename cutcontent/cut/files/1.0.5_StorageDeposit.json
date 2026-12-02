@@ -1,0 +1,29 @@
+{
+ "m_Component": [
+  [
+   224,
+   {
+    "m_FileID": 0,
+    "m_PathID": 34
+   }
+  ],
+  [
+   225,
+   {
+    "m_FileID": 0,
+    "m_PathID": 49
+   }
+  ],
+  [
+   114,
+   {
+    "m_FileID": 0,
+    "m_PathID": 71
+   }
+  ]
+ ],
+ "m_Layer": 5,
+ "m_Name": "StorageDeposit",
+ "m_Tag": 0,
+ "m_IsActive": true
+}

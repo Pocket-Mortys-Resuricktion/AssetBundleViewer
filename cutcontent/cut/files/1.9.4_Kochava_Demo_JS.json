@@ -1,0 +1,26 @@
+{
+ "m_Name": "Kochava_Demo_JS",
+ "m_ExecutionOrder": 0,
+ "m_PropertiesHash": {
+  "bytes[0]": 158,
+  "bytes[1]": 172,
+  "bytes[2]": 136,
+  "bytes[3]": 166,
+  "bytes[4]": 133,
+  "bytes[5]": 197,
+  "bytes[6]": 247,
+  "bytes[7]": 201,
+  "bytes[8]": 13,
+  "bytes[9]": 4,
+  "bytes[10]": 158,
+  "bytes[11]": 230,
+  "bytes[12]": 164,
+  "bytes[13]": 52,
+  "bytes[14]": 223,
+  "bytes[15]": 67
+ },
+ "m_ClassName": "Kochava_Demo_JS",
+ "m_Namespace": "",
+ "m_AssemblyName": "Assembly-UnityScript.dll",
+ "m_IsEditorScript": false
+}

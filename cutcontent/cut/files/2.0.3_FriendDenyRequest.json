@@ -1,0 +1,43 @@
+{
+  "pooling_interval": 30,
+  "friend_requests": [
+    {
+      "player_id": "0012",
+      "username": "Buttttttsssss",
+      "avatar_id": "AvatarRickShibuya",
+      "level": "2"
+    }
+  ],
+  "friends": [
+    {
+      "player_id": "0021",
+      "username": "Summer420",
+      "avatar_id": "AvatarSummer",
+      "level": "23",
+      "is_online": "false",
+      "win_count": "4",
+      "loss_count": "1",
+      "requesting_morty_id": "MortyWerewolf"
+    },
+    {
+      "player_id": "0022",
+      "username": "Mr Needful69",
+      "avatar_id": "AvatarMrNeedful",
+      "level": "6",
+      "is_online": "false",
+      "win_count": "98",
+      "loss_count": "2",
+      "requesting_morty_id": null
+    },
+    {
+      "player_id": "0023",
+      "username": "xXxChairxXx",
+      "avatar_id": "AvatarRickChair",
+      "level": "9",
+      "is_online": "true",
+      "win_count": "0",
+      "loss_count": "100",
+      "requesting_morty_id": "MortyEgg"
+    }
+  ]
+}

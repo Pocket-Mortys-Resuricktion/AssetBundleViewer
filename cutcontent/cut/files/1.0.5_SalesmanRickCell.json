@@ -1,0 +1,29 @@
+{
+ "m_Component": [
+  [
+   224,
+   {
+    "m_FileID": 0,
+    "m_PathID": 18
+   }
+  ],
+  [
+   114,
+   {
+    "m_FileID": 0,
+    "m_PathID": 26
+   }
+  ],
+  [
+   114,
+   {
+    "m_FileID": 0,
+    "m_PathID": 25
+   }
+  ]
+ ],
+ "m_Layer": 5,
+ "m_Name": "SalesmanRickCell",
+ "m_Tag": 0,
+ "m_IsActive": true
+}

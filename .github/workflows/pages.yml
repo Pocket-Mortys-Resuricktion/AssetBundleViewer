@@ -24,6 +24,7 @@ on:
     paths:
       - catalog_viewer.html
       - catalog.json
+      - cutcontent/**
       - typetrees/**
       - tools/prerender.py
       - bundle_io.py
@@ -38,10 +39,6 @@ on:
         description: "Rescan the bundles instead of using the committed catalog"
         type: boolean
         default: false
-      cut:
-        description: "Cut content: 'skip' leaves it out of this build"
-        required: false
-        default: ""
       beta:
         description: "Label this build as a beta, e.g. v1.3-beta (blank = the real site)"
         required: false
@@ -110,42 +107,6 @@ jobs:
           path: site
           key: ${{ steps.rendered.outputs.cache-primary-key }}
 
-      # The cut-content scrape is 200 GB of APKs on one person's disk and is
-      # never going in the repository. What travels is the small archive built
-      # from it, attached to a release, so the site takes it from there. No
-      # release asset, no Cut tab: the viewer hides the tab and nothing else
-      # about the site changes.
-      - name: Add the cut-content archive, if a release has one
-        if: ${{ inputs.cut != 'skip' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -uo pipefail
-          # No tag means the latest release. Asking for the asset and seeing
-          # whether it arrives is steadier than interrogating the API for
-          # which release happens to carry it.
-          mkdir -p /tmp/cut
-          if ! gh release download --pattern '*cut-content.zip' --dir /tmp/cut; then
-            echo "::notice::No release carries a cut-content zip yet, so the Cut tab stays hidden."
-            exit 0
-          fi
-          zip=$(find /tmp/cut -name '*cut-content.zip' | head -1)
-          if [ -z "$zip" ]; then
-            echo "::notice::Nothing matched, so the Cut tab stays hidden."
-            exit 0
-          fi
-          unzip -q "$zip" -d /tmp/cutx
-          # The archive holds one top-level folder named for the release.
-          inner=$(find /tmp/cutx -mindepth 1 -maxdepth 1 -type d | head -1)
-          if [ ! -f "$inner/cut_content.json" ]; then
-            echo "::warning::$zip has no cut_content.json in it; skipping."
-            exit 0
-          fi
-          cp "$inner/cut_content.json" site/
-          rm -rf site/cut
-          cp -r "$inner/cut" site/cut
-          echo "cut content: $(find site/cut -type f | wc -l) files, $(du -sm --apparent-size site/cut | cut -f1) MB"
-
       - name: Size report
         run: |
           # What Pages counts is the size of the content, so measure that.
@@ -168,7 +129,7 @@ jobs:
           echo "site content is ${size} MB across ${files} files"
           if [ "$size" -gt 1000 ]; then
             echo "::error::The site is ${size} MB of content, over the 1 GB Pages limit."
-            echo "::error::Run again with cut: skip, or publish fewer types, e.g."
+            echo "::error::Publish fewer types, or drop cutcontent/, e.g."
             echo "::error::types: Texture2D,Sprite,TextAsset,MonoBehaviour"
             exit 1
           fi

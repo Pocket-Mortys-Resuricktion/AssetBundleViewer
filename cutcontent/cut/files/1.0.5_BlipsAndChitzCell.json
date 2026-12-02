@@ -1,0 +1,26 @@
+{
+ "m_Name": "BlipsAndChitzCell",
+ "m_ExecutionOrder": 0,
+ "m_PropertiesHash": {
+  "bytes[0]": 199,
+  "bytes[1]": 161,
+  "bytes[2]": 222,
+  "bytes[3]": 7,
+  "bytes[4]": 35,
+  "bytes[5]": 130,
+  "bytes[6]": 179,
+  "bytes[7]": 202,
+  "bytes[8]": 255,
+  "bytes[9]": 131,
+  "bytes[10]": 188,
+  "bytes[11]": 146,
+  "bytes[12]": 12,
+  "bytes[13]": 222,
+  "bytes[14]": 182,
+  "bytes[15]": 113
+ },
+ "m_ClassName": "BlipsAndChitzCell",
+ "m_Namespace": "",
+ "m_AssemblyName": "Assembly-CSharp.dll",
+ "m_IsEditorScript": false
+}

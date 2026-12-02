@@ -1,0 +1,26 @@
+{
+ "m_Name": "SegmentedWorldPartTestController",
+ "m_ExecutionOrder": 0,
+ "m_PropertiesHash": {
+  "bytes[0]": 93,
+  "bytes[1]": 210,
+  "bytes[2]": 96,
+  "bytes[3]": 88,
+  "bytes[4]": 128,
+  "bytes[5]": 16,
+  "bytes[6]": 3,
+  "bytes[7]": 90,
+  "bytes[8]": 126,
+  "bytes[9]": 111,
+  "bytes[10]": 220,
+  "bytes[11]": 89,
+  "bytes[12]": 169,
+  "bytes[13]": 35,
+  "bytes[14]": 75,
+  "bytes[15]": 157
+ },
+ "m_ClassName": "SegmentedWorldPartTestController",
+ "m_Namespace": "",
+ "m_AssemblyName": "Assembly-CSharp.dll",
+ "m_IsEditorScript": false
+}

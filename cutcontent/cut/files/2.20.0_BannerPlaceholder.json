@@ -1,0 +1,25 @@
+{
+ "m_Name": "BannerPlaceholder",
+ "m_ExecutionOrder": 0,
+ "m_PropertiesHash": {
+  "bytes[0]": 136,
+  "bytes[1]": 226,
+  "bytes[2]": 198,
+  "bytes[3]": 245,
+  "bytes[4]": 1,
+  "bytes[5]": 191,
+  "bytes[6]": 93,
+  "bytes[7]": 234,
+  "bytes[8]": 216,
+  "bytes[9]": 49,
+  "bytes[10]": 163,
+  "bytes[11]": 228,
+  "bytes[12]": 76,
+  "bytes[13]": 48,
+  "bytes[14]": 222,
+  "bytes[15]": 64
+ },
+ "m_ClassName": "BannerPlaceholder",
+ "m_Namespace": "UnityEngine.Advertisements.Platform.Editor",
+ "m_AssemblyName": "UnityEngine.Advertisements.dll"
+}

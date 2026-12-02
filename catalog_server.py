@@ -149,14 +149,21 @@ state = State()
 
 # -- Request plumbing --------------------------------------------------------
 
-OPEN_ROUTES = {"/", "/api/status", "/favicon.ico"}
+OPEN_ROUTES = {"/", "/api/status", "/favicon.ico", "/cut_content.json"}
+
+#: The cut-content files are fetched by plain <img src> and fetch(), with no
+#: way to attach a header, exactly as they are on the website. They are
+#: read-only files that ship in the repository, so they are open like the
+#: viewer itself; the token is there to protect the bundle folder, not these.
+OPEN_PREFIXES = ("/cut/",)
 
 
 @app.before_request
 def guard():
     if request.method == "OPTIONS":
         return None
-    if request.path in OPEN_ROUTES or not state.require_token:
+    if (request.path in OPEN_ROUTES or not state.require_token
+            or request.path.startswith(OPEN_PREFIXES)):
         return None
     supplied = (request.headers.get("X-PM-Token")
                 or request.args.get("token")
@@ -255,6 +262,25 @@ def favicon():
 
 
 # -- Status and catalog ------------------------------------------------------
+
+# The Cut tab reads these the same way the website does, as plain files
+# beside the page. Without them the desktop version showed no tab at all,
+# even with the archive unpacked, because the server has no static folder.
+CUT = HERE / "cutcontent"
+
+
+@app.route("/cut_content.json")
+def cut_index():
+    if not (CUT / "cut_content.json").is_file():
+        abort(404, "No cut-content index is installed.")
+    return send_from_directory(CUT, "cut_content.json")
+
+
+@app.route("/cut/<path:name>")
+def cut_file(name: str):
+    # send_from_directory refuses anything that escapes the folder.
+    return send_from_directory(CUT / "cut", name)
+
 
 @app.route("/api/status")
 def status():

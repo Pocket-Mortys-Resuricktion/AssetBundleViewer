@@ -1,0 +1,26 @@
+{
+ "m_Name": "MPRegisterMortyCell",
+ "m_ExecutionOrder": 0,
+ "m_PropertiesHash": {
+  "bytes[0]": 97,
+  "bytes[1]": 83,
+  "bytes[2]": 107,
+  "bytes[3]": 202,
+  "bytes[4]": 25,
+  "bytes[5]": 122,
+  "bytes[6]": 13,
+  "bytes[7]": 185,
+  "bytes[8]": 213,
+  "bytes[9]": 48,
+  "bytes[10]": 239,
+  "bytes[11]": 127,
+  "bytes[12]": 65,
+  "bytes[13]": 103,
+  "bytes[14]": 2,
+  "bytes[15]": 117
+ },
+ "m_ClassName": "MPRegisterMortyCell",
+ "m_Namespace": "",
+ "m_AssemblyName": "Assembly-CSharp.dll",
+ "m_IsEditorScript": false
+}

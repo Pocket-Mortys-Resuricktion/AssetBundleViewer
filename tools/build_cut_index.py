@@ -25,7 +25,7 @@ they are flagged ``noise`` so the viewer can keep them out of the way. Calling
 an ad SDK cut content would be wrong.
 
 Usage:
-    python tools/build_cut_index.py <scan_out/_cut_and_modified> -o site
+    python tools/build_cut_index.py <scan_out/_cut_and_modified>
     python tools/build_cut_index.py ... --all        # copy everything
     python tools/build_cut_index.py ... --dry-run
 """
@@ -261,8 +261,10 @@ def build(root: Path, out: Path, copy_all: bool, dry_run: bool) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("scrape", help="the _cut_and_modified folder")
-    ap.add_argument("-o", "--out", default="site",
-                    help="where cut_content.json and cut/ go (default site)")
+    ap.add_argument("-o", "--out", default="cutcontent",
+                    help="where cut_content.json and cut/ go. The default is "
+                         "cutcontent/, which is committed, so prerender picks "
+                         "it up and every published site has the Cut tab.")
     ap.add_argument("--all", action="store_true",
                     help="copy every cut file, SDK leftovers and meshes included")
     ap.add_argument("--dry-run", action="store_true")

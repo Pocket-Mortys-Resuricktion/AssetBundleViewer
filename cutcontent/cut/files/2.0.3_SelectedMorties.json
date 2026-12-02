@@ -1,0 +1,32 @@
+{
+ "m_Component": [
+  {
+   "component": {
+    "m_FileID": 0,
+    "m_PathID": 83
+   }
+  },
+  {
+   "component": {
+    "m_FileID": 0,
+    "m_PathID": 69
+   }
+  },
+  {
+   "component": {
+    "m_FileID": 0,
+    "m_PathID": 164
+   }
+  },
+  {
+   "component": {
+    "m_FileID": 0,
+    "m_PathID": 118
+   }
+  }
+ ],
+ "m_Layer": 5,
+ "m_Name": "SelectedMorties",
+ "m_Tag": 0,
+ "m_IsActive": true
+}

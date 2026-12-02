@@ -1,0 +1,25 @@
+{
+ "m_Name": "TextSpriteAsset",
+ "m_ExecutionOrder": 0,
+ "m_PropertiesHash": {
+  "bytes[0]": 91,
+  "bytes[1]": 170,
+  "bytes[2]": 7,
+  "bytes[3]": 121,
+  "bytes[4]": 157,
+  "bytes[5]": 47,
+  "bytes[6]": 178,
+  "bytes[7]": 32,
+  "bytes[8]": 44,
+  "bytes[9]": 251,
+  "bytes[10]": 51,
+  "bytes[11]": 43,
+  "bytes[12]": 164,
+  "bytes[13]": 38,
+  "bytes[14]": 174,
+  "bytes[15]": 71
+ },
+ "m_ClassName": "TextSpriteAsset",
+ "m_Namespace": "UnityEngine.TextCore",
+ "m_AssemblyName": "UnityEngine.TextCoreModule.dll"
+}

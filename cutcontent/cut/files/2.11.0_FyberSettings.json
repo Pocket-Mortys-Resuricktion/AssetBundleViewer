@@ -1,0 +1,25 @@
+{
+ "m_Name": "FyberSettings",
+ "m_ExecutionOrder": 0,
+ "m_PropertiesHash": {
+  "bytes[0]": 30,
+  "bytes[1]": 194,
+  "bytes[2]": 238,
+  "bytes[3]": 226,
+  "bytes[4]": 240,
+  "bytes[5]": 123,
+  "bytes[6]": 121,
+  "bytes[7]": 131,
+  "bytes[8]": 18,
+  "bytes[9]": 96,
+  "bytes[10]": 21,
+  "bytes[11]": 66,
+  "bytes[12]": 107,
+  "bytes[13]": 74,
+  "bytes[14]": 192,
+  "bytes[15]": 238
+ },
+ "m_ClassName": "FyberSettings",
+ "m_Namespace": "FyberPlugin",
+ "m_AssemblyName": "Assembly-CSharp.dll"
+}
