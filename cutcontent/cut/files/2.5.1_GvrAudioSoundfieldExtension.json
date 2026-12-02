@@ -1,0 +1,26 @@
+{
+ "m_Name": "GvrAudioSoundfieldExtension",
+ "m_ExecutionOrder": 0,
+ "m_PropertiesHash": {
+  "bytes[0]": 103,
+  "bytes[1]": 165,
+  "bytes[2]": 242,
+  "bytes[3]": 201,
+  "bytes[4]": 114,
+  "bytes[5]": 5,
+  "bytes[6]": 210,
+  "bytes[7]": 228,
+  "bytes[8]": 26,
+  "bytes[9]": 142,
+  "bytes[10]": 215,
+  "bytes[11]": 199,
+  "bytes[12]": 206,
+  "bytes[13]": 137,
+  "bytes[14]": 143,
+  "bytes[15]": 110
+ },
+ "m_ClassName": "GvrAudioSoundfieldExtension",
+ "m_Namespace": "UnityEngine.Experimental.Audio.Google",
+ "m_AssemblyName": "UnityEngine.GoogleAudioSpatializer.dll",
+ "m_IsEditorScript": false
+}

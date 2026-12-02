@@ -1,0 +1,26 @@
+{
+ "m_Name": "MortyStatsAttack",
+ "m_ExecutionOrder": 0,
+ "m_PropertiesHash": {
+  "bytes[0]": 145,
+  "bytes[1]": 249,
+  "bytes[2]": 50,
+  "bytes[3]": 145,
+  "bytes[4]": 241,
+  "bytes[5]": 86,
+  "bytes[6]": 190,
+  "bytes[7]": 107,
+  "bytes[8]": 156,
+  "bytes[9]": 190,
+  "bytes[10]": 149,
+  "bytes[11]": 41,
+  "bytes[12]": 179,
+  "bytes[13]": 87,
+  "bytes[14]": 147,
+  "bytes[15]": 87
+ },
+ "m_ClassName": "MortyStatsAttack",
+ "m_Namespace": "",
+ "m_AssemblyName": "Assembly-CSharp.dll",
+ "m_IsEditorScript": false
+}

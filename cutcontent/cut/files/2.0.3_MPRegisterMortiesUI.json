@@ -1,0 +1,26 @@
+{
+ "m_Name": "MPRegisterMortiesUI",
+ "m_ExecutionOrder": 0,
+ "m_PropertiesHash": {
+  "bytes[0]": 5,
+  "bytes[1]": 82,
+  "bytes[2]": 75,
+  "bytes[3]": 143,
+  "bytes[4]": 101,
+  "bytes[5]": 158,
+  "bytes[6]": 123,
+  "bytes[7]": 254,
+  "bytes[8]": 87,
+  "bytes[9]": 86,
+  "bytes[10]": 209,
+  "bytes[11]": 51,
+  "bytes[12]": 95,
+  "bytes[13]": 236,
+  "bytes[14]": 36,
+  "bytes[15]": 186
+ },
+ "m_ClassName": "MPRegisterMortiesUI",
+ "m_Namespace": "",
+ "m_AssemblyName": "Assembly-CSharp.dll",
+ "m_IsEditorScript": false
+}

@@ -1,0 +1,7 @@
+{
+ "m_Name": "Internal-SplashShadowBlur",
+ "m_Script": "Shader \"Hidden/InternalSplashShadowBlur\" {\nSubShader { \n Pass {\n  ZTest Always\n  Cull Off\n  GpuProgramID 37455\nProgram \"vp\" {\n}\nProgram \"fp\" {\n}\n }\n Pass {\n  ZTest Always\n  Cull Off\n  GpuProgramID 74124\nProgram \"vp\" {\n}\nProgram \"fp\" {\n}\n }\n}\nFallback Off\n}",
+ "m_PathName": "",
+ "m_Dependencies": [],
+ "m_ShaderIsBaked": true
+}

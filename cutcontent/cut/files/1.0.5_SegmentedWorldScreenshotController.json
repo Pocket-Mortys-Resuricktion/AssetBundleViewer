@@ -1,0 +1,26 @@
+{
+ "m_Name": "SegmentedWorldScreenshotController",
+ "m_ExecutionOrder": 0,
+ "m_PropertiesHash": {
+  "bytes[0]": 129,
+  "bytes[1]": 159,
+  "bytes[2]": 186,
+  "bytes[3]": 203,
+  "bytes[4]": 55,
+  "bytes[5]": 57,
+  "bytes[6]": 194,
+  "bytes[7]": 132,
+  "bytes[8]": 103,
+  "bytes[9]": 246,
+  "bytes[10]": 34,
+  "bytes[11]": 249,
+  "bytes[12]": 220,
+  "bytes[13]": 12,
+  "bytes[14]": 12,
+  "bytes[15]": 15
+ },
+ "m_ClassName": "SegmentedWorldScreenshotController",
+ "m_Namespace": "",
+ "m_AssemblyName": "Assembly-CSharp.dll",
+ "m_IsEditorScript": false
+}

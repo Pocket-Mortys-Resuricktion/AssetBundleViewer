@@ -170,6 +170,28 @@ def human(num: float) -> str:
     return bundle_io.format_size(num)
 
 
+def copy_cut_content(out_dir: Path) -> None:
+    """Put the committed cut-content index into the site, if it is there.
+
+    It lives in the repository rather than being fetched from somewhere at
+    publish time, so a clone has everything and the site cannot be published
+    half-built. 47 MB against the gigabyte of bundles already here.
+    """
+    source = ROOT / "cutcontent"
+    index = source / "cut_content.json"
+    if not index.is_file():
+        print("no cutcontent/ in the repository, so the Cut tab stays hidden")
+        return
+    shutil.copy(index, out_dir / "cut_content.json")
+    if (source / "cut").is_dir():
+        target = out_dir / "cut"
+        if target.exists():
+            shutil.rmtree(target)
+        shutil.copytree(source / "cut", target)
+    count = sum(1 for _ in (out_dir / "cut").rglob("*")) if (out_dir / "cut").is_dir() else 0
+    print(f"cut content: {count:,} files copied in from cutcontent/")
+
+
 def write_page(target, beta: str = "") -> None:
     """Copy the viewer, marking it as a beta if this is one.
 
@@ -268,6 +290,7 @@ def main() -> int:
                    "bundles": previews}, handle, separators=(",", ":"))
 
     write_page(out_dir / "index.html", args.beta)
+    copy_cut_content(out_dir)
     shutil.copy(catalog_path, out_dir / "catalog.json")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
 

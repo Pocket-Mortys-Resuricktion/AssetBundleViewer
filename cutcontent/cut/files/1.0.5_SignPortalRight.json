@@ -1,0 +1,29 @@
+{
+ "m_Component": [
+  [
+   4,
+   {
+    "m_FileID": 0,
+    "m_PathID": 603
+   }
+  ],
+  [
+   33,
+   {
+    "m_FileID": 0,
+    "m_PathID": 1391
+   }
+  ],
+  [
+   23,
+   {
+    "m_FileID": 0,
+    "m_PathID": 1031
+   }
+  ]
+ ],
+ "m_Layer": 0,
+ "m_Name": "SignPortalRight",
+ "m_Tag": 0,
+ "m_IsActive": true
+}

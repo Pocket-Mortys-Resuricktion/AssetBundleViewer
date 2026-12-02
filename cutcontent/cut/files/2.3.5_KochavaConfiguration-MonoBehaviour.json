@@ -1,0 +1,24 @@
+{
+ "m_GameObject": {
+  "m_FileID": 0,
+  "m_PathID": 5
+ },
+ "m_Enabled": 1,
+ "m_Script": {
+  "m_FileID": 16777216,
+  "m_PathID": 26709327872
+ },
+ "m_Name": "",
+ "appGUID_UnityEditor": "",
+ "appGUID_iOS": "kopocket-mortys5721127cd41dc",
+ "appGUID_Android": "korick-morty-pocket-mortys57211337dd1a3",
+ "appGUID_Kindle": "",
+ "appGUID_WindowsPC": "",
+ "appGUID_MacOS": "",
+ "appGUID_Linux": "",
+ "appGUID_WebGL": "",
+ "kochavaPartnerName": "",
+ "requestAttributionCallback": 1,
+ "appAdLimitTracking": 0,
+ "logLevel": 0
+}

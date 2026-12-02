@@ -19,8 +19,8 @@ cut.
 Advertising-SDK files and Unity's own built-ins are indexed but hidden behind
 a checkbox. They shipped inside the APK, but they are not Pocket Mortys.
 
-Offline too: unzip `…-cut-content.zip` beside `catalog_viewer.html` and the
-tab appears in the desktop version.
+The desktop version has the same tab, from a plain clone: the index ships in
+`cutcontent/` and the local server serves it.
 
 ## Build your own bundle
 

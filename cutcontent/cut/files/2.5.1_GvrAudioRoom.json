@@ -1,0 +1,26 @@
+{
+ "m_Name": "GvrAudioRoom",
+ "m_ExecutionOrder": 0,
+ "m_PropertiesHash": {
+  "bytes[0]": 224,
+  "bytes[1]": 247,
+  "bytes[2]": 255,
+  "bytes[3]": 213,
+  "bytes[4]": 213,
+  "bytes[5]": 194,
+  "bytes[6]": 171,
+  "bytes[7]": 228,
+  "bytes[8]": 178,
+  "bytes[9]": 225,
+  "bytes[10]": 101,
+  "bytes[11]": 105,
+  "bytes[12]": 162,
+  "bytes[13]": 17,
+  "bytes[14]": 99,
+  "bytes[15]": 218
+ },
+ "m_ClassName": "GvrAudioRoom",
+ "m_Namespace": "UnityEngine.Experimental.Audio.Google",
+ "m_AssemblyName": "UnityEngine.GoogleAudioSpatializer.dll",
+ "m_IsEditorScript": false
+}

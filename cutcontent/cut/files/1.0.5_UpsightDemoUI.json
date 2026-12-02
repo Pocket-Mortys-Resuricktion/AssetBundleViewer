@@ -1,0 +1,26 @@
+{
+ "m_Name": "UpsightDemoUI",
+ "m_ExecutionOrder": 0,
+ "m_PropertiesHash": {
+  "bytes[0]": 100,
+  "bytes[1]": 208,
+  "bytes[2]": 17,
+  "bytes[3]": 246,
+  "bytes[4]": 5,
+  "bytes[5]": 205,
+  "bytes[6]": 39,
+  "bytes[7]": 116,
+  "bytes[8]": 43,
+  "bytes[9]": 122,
+  "bytes[10]": 44,
+  "bytes[11]": 138,
+  "bytes[12]": 124,
+  "bytes[13]": 16,
+  "bytes[14]": 148,
+  "bytes[15]": 57
+ },
+ "m_ClassName": "UpsightDemoUI",
+ "m_Namespace": "",
+ "m_AssemblyName": "Assembly-CSharp.dll",
+ "m_IsEditorScript": false
+}

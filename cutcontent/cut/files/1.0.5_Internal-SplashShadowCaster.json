@@ -1,0 +1,7 @@
+{
+ "m_Name": "Internal-SplashShadowCaster",
+ "m_Script": "Shader \"Hidden/InternalSplashShadowCaster\" {\nSubShader { \n Pass {\n  ZTest Always\n  Cull Off\n  Blend One One\n  GpuProgramID 54741\nProgram \"vp\" {\n}\nProgram \"fp\" {\n}\n }\n}\nFallback Off\n}",
+ "m_PathName": "",
+ "m_Dependencies": [],
+ "m_ShaderIsBaked": true
+}

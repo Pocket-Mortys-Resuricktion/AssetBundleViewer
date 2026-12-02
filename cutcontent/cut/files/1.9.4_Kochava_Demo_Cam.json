@@ -1,0 +1,26 @@
+{
+ "m_Name": "Kochava_Demo_Cam",
+ "m_ExecutionOrder": 0,
+ "m_PropertiesHash": {
+  "bytes[0]": 222,
+  "bytes[1]": 19,
+  "bytes[2]": 220,
+  "bytes[3]": 53,
+  "bytes[4]": 20,
+  "bytes[5]": 227,
+  "bytes[6]": 174,
+  "bytes[7]": 2,
+  "bytes[8]": 25,
+  "bytes[9]": 135,
+  "bytes[10]": 74,
+  "bytes[11]": 24,
+  "bytes[12]": 117,
+  "bytes[13]": 118,
+  "bytes[14]": 109,
+  "bytes[15]": 206
+ },
+ "m_ClassName": "Kochava_Demo_Cam",
+ "m_Namespace": "",
+ "m_AssemblyName": "Assembly-CSharp.dll",
+ "m_IsEditorScript": false
+}

@@ -1,0 +1,36 @@
+{
+ "m_Component": [
+  [
+   224,
+   {
+    "m_FileID": 0,
+    "m_PathID": 80
+   }
+  ],
+  [
+   222,
+   {
+    "m_FileID": 0,
+    "m_PathID": 64
+   }
+  ],
+  [
+   114,
+   {
+    "m_FileID": 0,
+    "m_PathID": 129
+   }
+  ],
+  [
+   114,
+   {
+    "m_FileID": 0,
+    "m_PathID": 107
+   }
+  ]
+ ],
+ "m_Layer": 5,
+ "m_Name": "CouponsTitle",
+ "m_Tag": 0,
+ "m_IsActive": true
+}

@@ -1,0 +1,25 @@
+{
+ "m_Name": "PromoPackHUDUI",
+ "m_ExecutionOrder": 0,
+ "m_PropertiesHash": {
+  "bytes[0]": 44,
+  "bytes[1]": 218,
+  "bytes[2]": 152,
+  "bytes[3]": 16,
+  "bytes[4]": 30,
+  "bytes[5]": 159,
+  "bytes[6]": 128,
+  "bytes[7]": 170,
+  "bytes[8]": 242,
+  "bytes[9]": 126,
+  "bytes[10]": 58,
+  "bytes[11]": 174,
+  "bytes[12]": 237,
+  "bytes[13]": 50,
+  "bytes[14]": 51,
+  "bytes[15]": 36
+ },
+ "m_ClassName": "PromoPackHUDUI",
+ "m_Namespace": "",
+ "m_AssemblyName": "Assembly-CSharp.dll"
+}

@@ -130,7 +130,7 @@ def build_cut(out: Path, name: str, site: Path) -> None:
     folder = site / "cut"
     if not index.is_file():
         print(f"  skipping the cut archive: no {index}")
-        print("  build it first:  python tools/build_cut_index.py <scrape> -o site")
+        print("  build it first:  python tools/build_cut_index.py <scrape>")
         return
 
     raw = count = 0
@@ -154,8 +154,8 @@ def main() -> int:
                         help="skip the 180 MB archive")
     parser.add_argument("--no-cut", action="store_true",
                         help="skip the cut-content archive")
-    parser.add_argument("--site", default="site",
-                        help="where cut_content.json and cut/ were built")
+    parser.add_argument("--cut-from", default="cutcontent", dest="site",
+                        help="the folder holding cut_content.json and cut/")
     args = parser.parse_args()
 
     out_dir = Path(args.output).expanduser().resolve()

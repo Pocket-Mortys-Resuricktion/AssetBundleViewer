@@ -1,0 +1,26 @@
+{
+ "m_Name": "HoloLensInputModule",
+ "m_ExecutionOrder": 0,
+ "m_PropertiesHash": {
+  "bytes[0]": 70,
+  "bytes[1]": 53,
+  "bytes[2]": 22,
+  "bytes[3]": 213,
+  "bytes[4]": 181,
+  "bytes[5]": 254,
+  "bytes[6]": 142,
+  "bytes[7]": 103,
+  "bytes[8]": 160,
+  "bytes[9]": 162,
+  "bytes[10]": 76,
+  "bytes[11]": 72,
+  "bytes[12]": 242,
+  "bytes[13]": 9,
+  "bytes[14]": 91,
+  "bytes[15]": 4
+ },
+ "m_ClassName": "HoloLensInputModule",
+ "m_Namespace": "UnityEngine.EventSystems",
+ "m_AssemblyName": "UnityEngine.HoloLens.dll",
+ "m_IsEditorScript": false
+}

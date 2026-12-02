@@ -1,0 +1,72 @@
+[
+  {
+    "challenge_id": "ChallengeCraft",
+    "sortorder": 1,
+    "target": 5,
+    "reward": 500,
+    "cooldown": 14400
+  },
+  {
+    "challenge_id": "ChallengePvWMCatch",
+    "sortorder": 2,
+    "target": 3,
+    "reward": 500,
+    "cooldown": 14400
+  },
+  {
+    "challenge_id": "ChallengeDonate",
+    "sortorder": 3,
+    "target": 2,
+    "reward": 500,
+    "cooldown": 14400
+  },
+  {
+    "challenge_id": "ChallengeLevelMorty",
+    "sortorder": 4,
+    "target": 3,
+    "reward": 600,
+    "cooldown": 14400
+  },
+  {
+    "challenge_id": "ChallengePickupCrate",
+    "sortorder": 5,
+    "target": 5,
+    "reward": 500,
+    "cooldown": 28800
+  },
+  {
+    "challenge_id": "ChallengeLevelPlayer",
+    "sortorder": 6,
+    "target": 3,
+    "reward": 1500,
+    "cooldown": 28800
+  },
+  {
+    "challenge_id": "ChallengeFriend",
+    "sortorder": 7,
+    "target": 3,
+    "reward": 300,
+    "cooldown": 86400
+  },
+  {
+    "challenge_id": "ChallengePvFComplete",
+    "sortorder": 8,
+    "target": 3,
+    "reward": 600,
+    "cooldown": 86400
+  },
+  {
+    "challenge_id": "ChallengePvPComplete",
+    "sortorder": 9,
+    "target": 10,
+    "reward": 1000,
+    "cooldown": 86400
+  },
+  {
+    "challenge_id": "ChallengePvPWin",
+    "sortorder": 10,
+    "target": 30,
+    "reward": 5000,
+    "cooldown": 86400
+  }
+]

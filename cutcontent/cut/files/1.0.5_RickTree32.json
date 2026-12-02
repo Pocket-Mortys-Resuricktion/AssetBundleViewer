@@ -1,0 +1,29 @@
+{
+ "m_Component": [
+  [
+   4,
+   {
+    "m_FileID": 0,
+    "m_PathID": 587
+   }
+  ],
+  [
+   33,
+   {
+    "m_FileID": 0,
+    "m_PathID": 1291
+   }
+  ],
+  [
+   23,
+   {
+    "m_FileID": 0,
+    "m_PathID": 963
+   }
+  ]
+ ],
+ "m_Layer": 0,
+ "m_Name": "RickTree32",
+ "m_Tag": 0,
+ "m_IsActive": true
+}

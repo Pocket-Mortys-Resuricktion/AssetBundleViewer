@@ -1,0 +1,32 @@
+{
+ "m_Component": [
+  {
+   "component": {
+    "m_FileID": 0,
+    "m_PathID": 97
+   }
+  },
+  {
+   "component": {
+    "m_FileID": 0,
+    "m_PathID": 62
+   }
+  },
+  {
+   "component": {
+    "m_FileID": 0,
+    "m_PathID": 176
+   }
+  },
+  {
+   "component": {
+    "m_FileID": 0,
+    "m_PathID": 205
+   }
+  }
+ ],
+ "m_Layer": 5,
+ "m_Name": "StaticBack",
+ "m_Tag": 0,
+ "m_IsActive": true
+}

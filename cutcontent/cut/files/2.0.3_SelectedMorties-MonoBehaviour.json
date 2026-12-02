@@ -1,0 +1,24 @@
+{
+ "m_GameObject": {
+  "m_FileID": 0,
+  "m_PathID": 20
+ },
+ "m_Enabled": 1,
+ "m_Script": {
+  "m_FileID": 16777216,
+  "m_PathID": 1040187392
+ },
+ "m_Name": "",
+ "m_Padding": {
+  "m_Left": 22,
+  "m_Right": -3,
+  "m_Top": -23,
+  "m_Bottom": -11
+ },
+ "m_ChildAlignment": 3,
+ "m_Spacing": -16.989999771118164,
+ "m_ChildForceExpandWidth": 0,
+ "m_ChildForceExpandHeight": 0,
+ "m_ChildControlWidth": 1,
+ "m_ChildControlHeight": 1
+}

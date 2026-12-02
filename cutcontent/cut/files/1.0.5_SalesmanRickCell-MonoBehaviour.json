@@ -1,0 +1,28 @@
+{
+ "m_GameObject": {
+  "m_FileID": 0,
+  "m_PathID": 5
+ },
+ "m_Enabled": 1,
+ "m_Script": {
+  "m_FileID": 16777216,
+  "m_PathID": 486539264
+ },
+ "m_Name": "",
+ "unusedSpr": {
+  "m_FileID": 4,
+  "m_PathID": 1
+ },
+ "disabledSpr": {
+  "m_FileID": 5,
+  "m_PathID": 1
+ },
+ "selectedSpr": {
+  "m_FileID": 6,
+  "m_PathID": 1
+ },
+ "rectTransform": {
+  "m_FileID": 0,
+  "m_PathID": 0
+ }
+}
